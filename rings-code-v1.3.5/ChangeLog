@@ -1,0 +1,252 @@
+2023-05-11 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.3.5
+
+2019-10-16 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.3.4
+
+2018-03-13 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.3.3
+	* Huge improvment of the ring statistics algorithm, now up to twice faster.
+	* Minor bug correction in the calculation of bond distances during ring statistics calculations.
+	* Few minor bug corrections
+
+2017-12-11 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.3.2
+	* Major bug correction for chain statistics calculation. 
+
+2017-10-22 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.3.1
+        * Minor bug correction in calculation of the bond angles / dihedral
+	* angles for systems with more than 2 chemical species, 
+	* ANGLE(h,k,l,alpha) and ANGLE(l,k,h,alpha) were outputted separetely
+	* instead of being sum up. 
+	* The authors are thankfull to Lauren Morehouse for noticing the
+	* error.
+
+2016-03-01 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.3.0
+	* Adding chain statistics
+	* Few bug corrections
+
+2015-03-31 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.2.6
+	* Bug correction in calculation of inter-atomic distances 
+	* for non-cubic system when wrapping unwrapped MD trajectory
+	* The authors are particularly thankfull to Prof. Klaus Doll 
+	* from Ulm university for his great help on this matter. 
+	* Few bug corrections
+
+2014-06-13 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.2.5
+	* Bug correction in the MPI parallelization when NS < NCPU
+	* New exact X-rays structure factor, k point dependent calculation.
+	* Few bug corrections
+
+2013-06-25 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.2.4
+	* Adding optional atomic units for XYZ files - see file 'parameters.F90'
+	* Bug correction that can eventually affect the treatment of PBC
+	in the case of non cubic boxes
+	* Few bug corrections
+
+2012-06-01 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.2.3
+	* Major bug correction in the calculation of dihedral angles 
+	* Few bug corrections
+
+2011-11-17 Sébastien Le Roux <sebastien.leroux@ipcms.unistra.fr>
+        * Release of version 1.2.2
+	* Bug corrections in the outputting of the advanced properties
+	* of the ring statistics for the composition of the rings
+	* Modification of the ring statistics input now all species
+	* can be used as nodes to initiate the search
+	* Improvement of the output of the detail bond analysis, 
+	* if OUTGEO=.true. in parameters.F90
+	* Partial structure factors from Debye Eq. are not automatically
+	* smoothed in the output, only copies of the Ashcroft-Langreth
+	* located in the folder 'sk/al-pl/' are smoothed
+	* Few bug corrections
+
+2011-01-15 Sébastien Le Roux <leroux@ipcms.u-strasbg.fr>
+        * Relase of version 1.2.1
+	* Bug corrections in the outputting of S(k) and g(r) from FFT[S(k)]
+
+2010-12-23 Sébastien Le Roux <leroux@ipcms.u-strasbg.fr>
+        * Release of version 1.2.0
+	* New calculation g(r) from FFT[S(q) Debye]
+	* Scattering distribution functions are now outputted 
+	in the new 'gr' and 'grfft' folder
+	* Minor bug corrections
+
+2010-11-10 Sébastien Le Roux <leroux@ipcms.u-strasbg.fr>
+        * New calculation, average chemical composition of the rings, 
+	for the ring statistics, the calculation is avtivated by applying
+	the first ring extra-properties calculation options in the rings
+	code options file. 
+	* Minors bug corrections
+	* It is now possible to read PDB files
+
+2010-10-05 Sébastien Le Roux <leroux@ipcms.u-strasbg.fr>
+        * Correction of bugs in the reading of the VAS and TRJ files
+	* g(r) is now computed up to sqrt(2) x a / 2
+
+2010-08-30 Sébastien Le Roux <leroux@ipcms.u-strasbg.fr>
+        * Improvement of the calculation of the bond properties
+	Standrad deviation is now computed for the proportion of the
+	coordination spheres
+	* Few bugs correction
+
+2010-03-31 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Improvement of the calculation of the S(q) using
+	direct reciprocal space evaluation
+	* Bug correction in the outputting of the calculation
+	of the S(q) using direct reciprocal space evaluation
+
+2010-03-20 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Bug correction in the outputting of the S(q) from FFT[g(r)]
+
+2010-02-10 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Small bugs correction
+
+2009-11-08 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Release of RINGS v1.1
+	  - Improvement of the PDF calculations, including new functions G(r), Gij(r).
+	  - Now X-rays structure factors are available
+	  - Various distributions functions both from Xrays and neutrons scattering
+	  - Global improvement of the code
+	  - Several bugs correction
+
+2009-10-27 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Small bug correction in the output of the bond properties
+	* New versions for all OpenDX modules, stability improved.
+
+2009-10-09 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Bug correction in the computation of the proportions
+	of edge and corner sharing tetrahedra in the file escs.F90
+
+2009-09-01 Sébastien Le Roux <s.le-roux@cmich.edu>
+        * Improvements of the 'mendeliev.f90' module.
+	Adjustements in prepdata.F90 => if radius or scatt = 0.0,
+	then a standard 1.0 will be used during the calculations.
+
+2009-07-02 Sébastien Le Roux <s.le-roux@cmich.edu>
+
+        * Bug correction in bonds.F90 => bad display of the coordination
+	numbers when running a MPI calculation, results were good but display
+	wrong.
+
+2009-06-08 Sébastien Le Roux <s.le-roux@cmich.edu>
+
+        * Bug correction in lattice.F90 => re-calculation of the lattice
+	edges components after the calculation of the lattice edges modules
+
+2009-06-04 Sébastien Le Roux <s.le-roux@cmich.edu>
+
+        * Bug correction in the convertion from fractional to cartesian
+	coordinates file prepdata.F90 l322-326 and l342-346:
+	...
+	if (FRAC) then
+		POS_OF_ATOMS(NOA,1)=FULLPOS(NOA,1,1)*ftodc(1,1)+FULLPOS(NOA,2,1)*ftodc(2,1)+FULLPOS(NOA,3,1)*ftodc(3,1)
+		POS_OF_ATOMS(NOA,2)=FULLPOS(NOA,1,1)*ftodc(1,2)+FULLPOS(NOA,2,1)*ftodc(2,2)+FULLPOS(NOA,3,1)*ftodc(3,2)
+		POS_OF_ATOMS(NOA,3)=FULLPOS(NOA,1,1)*ftodc(1,3)+FULLPOS(NOA,2,1)*ftodc(2,3)+FULLPOS(NOA,3,1)*ftodc(3,3)
+	else
+	...
+	if (FRAC) then
+		POS_OF_ATOMS(NOA,1)=FULLPOS(NOA,1,NOC+1)*ftodc(1,1)+FULLPOS(NOA,2,NOC+1)*ftodc(2,1)+FULLPOS(NOA,3,NOC+1)*ftodc(3,1)
+		POS_OF_ATOMS(NOA,2)=FULLPOS(NOA,1,NOC+1)*ftodc(1,2)+FULLPOS(NOA,2,NOC+1)*ftodc(2,2)+FULLPOS(NOA,3,NOC+1)*ftodc(3,2)
+		POS_OF_ATOMS(NOA,3)=FULLPOS(NOA,1,NOC+1)*ftodc(1,3)+FULLPOS(NOA,2,NOC+1)*ftodc(2,3)+FULLPOS(NOA,3,NOC+1)*ftodc(3,3)
+	else
+	...
+
+2009-05-18  Sébastien Le Roux <s.le-roux@cmich.edu>
+
+        * Fractional coordinates can be given in terms of lattice parameters
+	(a) or lattice parameters / 2 (b) see web site.
+	(a) is the default option, to use (b) edit parameters.F90 see web
+	site for details.
+
+2009-05-18  Sébastien Le Roux <s.le-roux@cmich.edu>
+
+        * Few simplications
+
+2009-05-18  Sébastien Le Roux <s.le-roux@cmich.edu>
+
+	* Few small bugs corrected: 
+		- write.F90: l3228 :  open(unit=21+l, file=NomS, action="write", status='unknown')
+		- primrinfs.F90: l1503 : INTEGER :: LXY, LXZ, LYZ
+				 l1511 : LXY=IDB-IDA
+		- bonds.F90: l65-107 : some simplifications:
+				! Evaluation of the coordination numbers
+				do k=1, NS
+				  do i=1, NA-1
+				    do j=i+1, NA
+				      if (LOT(j) .ne. LOT(i) .or. .not.ABAB) then
+				        call CALCRIJ(i,j,k,k)
+				        if (Dij .le. Gr_CUT(LOT(i),LOT(j))) then
+				          if (Dij .le. Gr_cutoff) then
+				            LA_COUNT(i,LOT(j),k)=LA_COUNT(i,LOT(j),k)+1
+				            if (LA_COUNT(i,LOT(j),k) .gt. MAXN) then
+				              if (t_p .eq. 0) write (6, 003) TL(LOT(i)), TL(LOT(j)), MAXN
+					#ifdef MPI
+				              call MPI_FINALIZE(info_p)
+					#endif
+				              STOP
+				            endif
+				            VOISK(i,LOT(j),LA_COUNT(i,LOT(j),k))=j
+				            LA_COUNT(j,LOT(i),k)=LA_COUNT(j,LOT(i),k)+1
+				            if (LA_COUNT(j,LOT(i),k) .gt. MAXN) then
+				              if (t_p .eq. 0) write (6, 003) TL(LOT(j)), TL(LOT(i)), MAXN
+					#ifdef MPI
+				              call MPI_FINALIZE(info_p)
+					#endif
+				              STOP
+				            endif
+				            VOISK(j,LOT(i),LA_COUNT(j,LOT(i),k))=i
+				          endif
+				        endif
+				      endif
+				    enddo
+				  enddo
+				  ...
+				enddo
+		- lattice.F90: l180-end : some simplifications:
+				! Creation of the matrix to convert fractional to cartesian coordinates
+
+				z=sqrt(abs(1 - cos(ALPHA)*cos(ALPHA)-cos(BETA)*cos(BETA)-cos(GAMA)*cos(GAMA) &
+				               + 2*cos(ALPHA)*cos(BETA)*cos(GAMA)))
+
+				ftodc(1,1)=modv(1)
+				ftodc(1,2)=0.0d0
+				ftodc(1,3)=0.0d0
+				ftodc(2,1)=modv(2)*cos(GAMA)
+				ftodc(2,2)=modv(2)*sin(GAMA)
+				ftodc(2,3)=0.0d0
+				ftodc(3,1)=modv(3)*cos(BETA)
+				ftodc(3,2)=-modv(3)*(cos(BETA)*cos(GAMA)-cos(ALPHA))/sin(GAMA)
+				ftodc(3,3)=modv(3)*z/sin(GAMA)
+
+2009-04-3 Sébastien Le Roux <s.le-roux@cmich.edu>
+
+	* Few small bugs corrected: 
+		- input.f90 l212 : Gr_cutof=0.0d0 => Gr_cutoff=0.0d0
+		- pathdx.F90 l327-406 : if (i .eq. NTSP-1) => if (i .eq. NSTP-1)
+
+2009-03-31 Sébastien Le Roux <s.le-roux@cmich.edu>
+
+	* Major changes in the files 'lattice.F90' and 'prepdata.F90'
+	Correction of the reading and setup of direct and reciprocal 
+	lattices parameters, as well as correction of the calculation
+	of the real coordinates from the fractional coordinates.
+	* Update of files 'input.f90' and 'parameters.F90'
+
+2009-03-31 Sébastien Le Roux <s.le-roux@cmich.edu>
+
+	* File 'configure.ac' add of the fortran 90 compilers name for cygwin
+	AC_PROG_FC([xlf95 fort ifort ifc efc f95 g95 pgf95 lf95 ftn xlf90 f90 pgf90 pghpf epcf90 gfortran gfortran-4 gfortran-4.exe], [90])
+	* Major change in the file 'prepdata.F90', routine 'PREPOS'
+	reading of fractional coordinates is now:
+	* Small change file 'vas.F90' routines to read VASP files updated.
+	* Small bug corrected in file dx.F90.
+	* File 'utils.f90' routine 'PUTINBOX' cleaned.
+
+

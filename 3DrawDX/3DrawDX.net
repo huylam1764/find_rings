@@ -1,0 +1,2491 @@
+//
+// time: Tue Oct 20 19:47:09 2009
+//
+// version: 3.2.0 (format), 4.4.4 (DX)
+//
+//
+// MODULE main
+// page assignment: Axis	order=3, windowed=0, showing=0
+// page assignment: Axis_names	order=2, windowed=0, showing=0
+// page assignment: Draw	order=14, windowed=0, showing=0
+// page assignment: Export Data	order=11, windowed=0, showing=0
+// page assignment: Glyphs	order=8, windowed=0, showing=1
+// page assignment: Image	order=15, windowed=0, showing=0
+// page assignment: Import	order=4, windowed=0, showing=0
+// page assignment: Isosurface	order=10, windowed=0, showing=0
+// page assignment: Movie	order=13, windowed=0, showing=0
+// page assignment: Rubersheet	order=9, windowed=0, showing=0
+// page assignment: Saving	order=12, windowed=0, showing=0
+// page assignment: x_axis_data	order=5, windowed=0, showing=0
+// page assignment: y_axis_data	order=6, windowed=0, showing=0
+// page assignment: z_axis_data	order=7, windowed=0, showing=0
+// workspace: width = 259, height = 434
+// layout: snap = 0, width = 50, height = 50, align = NN
+//
+macro main(
+) -> (
+) {
+    // 
+    // node Toggle[18]: x = 17, y = 279, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_18"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Movie
+    // toggle : 0
+    //
+    // 
+    // node Toggle[42]: x = 0, y = 16, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_42"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Glyphs
+    // toggle : 0
+    //
+    // 
+    // node Toggle[45]: x = 117, y = 93, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_45"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Import
+    // toggle : 0
+    //
+    // 
+    // node FileSelector[3]: x = 215, y = 18, inputs = 0, label = FileSelector
+    // output[1]: visible = 1, type = 32, value = ""
+    // output[2]: visible = 1, type = 32, value = ""
+    // page group: Import
+    //
+    // 
+    // node Import[2]: x = 225, y = 106, inputs = 6, label = Import
+    // input[1]: defaulting = 1, visible = 1, type = 32, value = "/usr/lpp/dx/samples/data/southeastern_topo.dx"
+    // input[2]: defaulting = 1, visible = 1, type = 32, value = NULL
+    // page group: Import
+    //
+main_Import_2_out_1 = 
+    Import(
+    main_FileSelector_3_out_1,
+    main_Import_2_in_2,
+    main_Import_2_in_3,
+    main_Import_2_in_4,
+    main_Import_2_in_5,
+    main_Import_2_in_6
+    ) [instance: 2, cache: 1];
+    // 
+    // node Route[107]: x = 198, y = 198, inputs = 2, outputs = 2, label = Route
+    // page group: Import
+    //
+main_Route_107_out_1,
+main_Route_107_out_2 = 
+    Route(
+    main_Toggle_45_out_1,
+    main_Import_2_out_1
+    ) [instance: 107, cache: 1];
+    // 
+    // node Transmitter[211]: x = 161, y = 282, inputs = 1, label = imported_data
+    // page group: Import
+    //
+imported_data = main_Route_107_out_1;
+    // 
+    // node Receiver[49]: x = 24, y = 20, inputs = 1, label = imported_data
+    // page group: z_axis_data
+    //
+main_Receiver_49_out_1[cache: 0] = imported_data;
+    // 
+    // node Receiver[47]: x = 42, y = 18, inputs = 1, label = imported_data
+    // page group: y_axis_data
+    //
+main_Receiver_47_out_1[cache: 0] = imported_data;
+    // 
+    // node Receiver[72]: x = 41, y = 23, inputs = 1, label = imported_data
+    // page group: x_axis_data
+    //
+main_Receiver_72_out_1[cache: 0] = imported_data;
+    // 
+    // node Selector[9]: x = 58, y = 109, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_9"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "           r[A]" 
+    // input[3]: defaulting = 0, visible = 0, type = 29, value = 0 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = {" " }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = {0  }
+    // output[1]: visible = 1, type = 29, value = 0 
+    // output[2]: visible = 1, type = 32, value = "           r[A]" 
+    // page group: x_axis_data
+    //
+main_Selector_9_out_1[cache: 2],
+main_Selector_9_out_2[cache: 2] = 
+    Selector(
+    main_Selector_9_in_1,
+    main_Selector_9_in_2,
+    main_Selector_9_in_3,
+    main_Receiver_72_out_1,
+    main_Selector_9_in_5,
+    main_Selector_9_in_6,
+    main_Selector_9_in_7
+    ) [instance: 9, cache: 1];
+    // 
+    // node Transmitter[58]: x = 155, y = 200, inputs = 1, label = x_axis_name
+    // page group: x_axis_data
+    //
+x_axis_name = main_Selector_9_out_2;
+    // 
+    // node Receiver[147]: x = 163, y = 31, inputs = 1, label = x_axis_name
+    // page group: y_axis_data
+    //
+main_Receiver_147_out_1[cache: 0] = x_axis_name;
+    // 
+    // node Select[5]: x = 111, y = 116, inputs = 3, label = Select
+    // input[3]: defaulting = 0, visible = 1, type = 3, value = 1
+    // page group: y_axis_data
+    //
+main_Select_5_out_1 = 
+    Select(
+    main_Receiver_47_out_1,
+    main_Receiver_147_out_1,
+    main_Select_5_in_3
+    ) [instance: 5, cache: 1];
+    // 
+    // node Selector[6]: x = 173, y = 233, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_6"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = " " 
+    // input[3]: defaulting = 0, visible = 0, type = 29, value = 0 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = {" " }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = {0 }
+    // input[6]: defaulting = 1, visible = 0, type = 3, value = 1
+    // output[1]: visible = 1, type = 29, value = 0 
+    // output[2]: visible = 1, type = 32, value = " " 
+    // page group: y_axis_data
+    //
+main_Selector_6_out_1[cache: 2],
+main_Selector_6_out_2[cache: 2] = 
+    Selector(
+    main_Selector_6_in_1,
+    main_Selector_6_in_2,
+    main_Selector_6_in_3,
+    main_Select_5_out_1,
+    main_Selector_6_in_5,
+    main_Selector_6_in_6,
+    main_Selector_6_in_7
+    ) [instance: 6, cache: 1];
+    // 
+    // node Transmitter[39]: x = 176, y = 338, inputs = 1, label = y_axis_name
+    // page group: y_axis_data
+    //
+y_axis_name = main_Selector_6_out_2;
+    // 
+    // node Receiver[146]: x = 154, y = 22, inputs = 1, label = y_axis_name
+    // page group: z_axis_data
+    //
+main_Receiver_146_out_1[cache: 0] = y_axis_name;
+    // 
+    // node Select[15]: x = 111, y = 101, inputs = 3, label = Select
+    // input[3]: defaulting = 0, visible = 1, type = 3, value = 1
+    // page group: z_axis_data
+    //
+main_Select_15_out_1 = 
+    Select(
+    main_Receiver_49_out_1,
+    main_Receiver_146_out_1,
+    main_Select_15_in_3
+    ) [instance: 15, cache: 1];
+    // 
+    // node Receiver[157]: x = 205, y = 104, inputs = 1, label = x_axis_name
+    // page group: z_axis_data
+    //
+main_Receiver_157_out_1[cache: 0] = x_axis_name;
+    // 
+    // node Select[45]: x = 135, y = 186, inputs = 3, label = Select
+    // input[3]: defaulting = 0, visible = 1, type = 3, value = 1
+    // page group: z_axis_data
+    //
+main_Select_45_out_1 = 
+    Select(
+    main_Select_15_out_1,
+    main_Receiver_157_out_1,
+    main_Select_45_in_3
+    ) [instance: 45, cache: 1];
+    // 
+    // node Selector[7]: x = 189, y = 263, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_7"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = " " 
+    // input[3]: defaulting = 0, visible = 0, type = 29, value = 0 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = {" " }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = {0  }
+    // output[1]: visible = 1, type = 29, value = 0 
+    // output[2]: visible = 1, type = 32, value = " " 
+    // page group: z_axis_data
+    //
+main_Selector_7_out_1[cache: 2],
+main_Selector_7_out_2[cache: 2] = 
+    Selector(
+    main_Selector_7_in_1,
+    main_Selector_7_in_2,
+    main_Selector_7_in_3,
+    main_Select_45_out_1,
+    main_Selector_7_in_5,
+    main_Selector_7_in_6,
+    main_Selector_7_in_7
+    ) [instance: 7, cache: 1];
+    // 
+    // node Select[7]: x = 121, y = 337, inputs = 3, label = Select
+    // page group: z_axis_data
+    //
+main_Select_7_out_1 = 
+    Select(
+    main_Select_45_out_1,
+    main_Selector_7_out_1,
+    main_Select_7_in_3
+    ) [instance: 7, cache: 1];
+    // 
+    // node Transmitter[37]: x = 122, y = 426, inputs = 1, label = z_axis
+    // page group: z_axis_data
+    //
+z_axis = main_Select_7_out_1;
+    // 
+    // node Receiver[53]: x = 74, y = 16, inputs = 1, label = z_axis
+    // page group: Glyphs
+    //
+main_Receiver_53_out_1[cache: 0] = z_axis;
+    // 
+    // node Route[105]: x = 46, y = 118, inputs = 2, outputs = 2, label = Route
+    // page group: Glyphs
+    //
+main_Route_105_out_1,
+main_Route_105_out_2 = 
+    Route(
+    main_Toggle_42_out_1,
+    main_Receiver_53_out_1
+    ) [instance: 105, cache: 1];
+    // 
+    // node Scalar[24]: x = 105, y = 118, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_24"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 0.1 
+    // input[4]: defaulting = 1, visible = 0, type = 3, value = 0
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = 0.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 50.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 3
+    // output[1]: visible = 1, type = 5, value = 0.1 
+    // page group: Glyphs
+    //
+    // 
+    // node AutoGlyph[1]: x = 46, y = 203, inputs = 7, label = AutoGlyph
+    // input[5]: defaulting = 0, visible = 1, type = 5, value = 1.0
+    // page group: Glyphs
+    //
+main_AutoGlyph_1_out_1 = 
+    AutoGlyph(
+    main_Route_105_out_1,
+    main_AutoGlyph_1_in_2,
+    main_AutoGlyph_1_in_3,
+    main_Scalar_24_out_1,
+    main_AutoGlyph_1_in_5,
+    main_AutoGlyph_1_in_6,
+    main_AutoGlyph_1_in_7
+    ) [instance: 1, cache: 1];
+    // 
+    // node Colormap[4]: x = 202, y = 430, inputs = 19, label = Colormap
+    // input[1]: defaulting = 0, visible = 0, type = 16777224, value = { [0.0 0.7029703] [0.76678445 0.0074074074] }
+    // input[2]: defaulting = 0, visible = 0, type = 16777224, value = { [0.0 1.0] [1.0 1.0] }
+    // input[3]: defaulting = 0, visible = 0, type = 16777224, value = { [0.0 1.0] [1.0 1.0] }
+    // input[4]: defaulting = 0, visible = 0, type = 16777224, value = { [0.0 1.0] [1.0 1.0] }
+    // input[5]: defaulting = 0, visible = 0, type = 32, value = "Colormap_4"
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 0.0
+    // input[8]: defaulting = 1, visible = 0, type = 5, value = 9.2627201
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 20
+    // input[12]: defaulting = 0, visible = 0, type = 16777221, value = { 0.0 9.2627201 }
+    // input[17]: defaulting = 0, visible = 0, type = 5, value = 0.0
+    // input[18]: defaulting = 0, visible = 0, type = 5, value = 9.2627201
+    // page group: z_axis_data
+    // window: position = (0.4571,0.0810), size = 0.5369x0.3905, screen = 0
+    //
+main_Colormap_4_out_1[cache: 2],
+main_Colormap_4_out_2[cache: 2] = 
+    Colormap(
+    main_Colormap_4_in_1,
+    main_Colormap_4_in_2,
+    main_Colormap_4_in_3,
+    main_Colormap_4_in_4,
+    main_Colormap_4_in_5,
+    main_Select_7_out_1,
+    main_Colormap_4_in_7,
+    main_Colormap_4_in_8,
+    main_Colormap_4_in_9,
+    main_Colormap_4_in_10,
+    main_Colormap_4_in_11,
+    main_Colormap_4_in_12,
+    main_Colormap_4_in_13,
+    main_Colormap_4_in_14,
+    main_Colormap_4_in_15,
+    main_Colormap_4_in_16,
+    main_Colormap_4_in_17,
+    main_Colormap_4_in_18,
+    main_Colormap_4_in_19
+    ) [instance: 4, cache: 1];
+    // 
+    // node Transmitter[284]: x = 185, y = 508, inputs = 1, label = ColorMap
+    // page group: z_axis_data
+    //
+ColorMap = main_Colormap_4_out_1;
+    // 
+    // node Receiver[602]: x = 189, y = 198, inputs = 1, label = ColorMap
+    // page group: Glyphs
+    //
+main_Receiver_602_out_1[cache: 0] = ColorMap;
+    // 
+    // node Color[1]: x = 94, y = 293, inputs = 5, label = Color
+    // page group: Glyphs
+    //
+main_Color_1_out_1 = 
+    Color(
+    main_AutoGlyph_1_out_1,
+    main_Receiver_602_out_1,
+    main_Color_1_in_3,
+    main_Color_1_in_4,
+    main_Color_1_in_5
+    ) [instance: 1, cache: 1];
+    // 
+    // node Transmitter[5]: x = 82, y = 372, inputs = 1, label = colored_sheet
+    // page group: Glyphs
+    //
+colored_sheet = main_Color_1_out_1;
+    // 
+    // node Receiver[130]: x = 54, y = 4, inputs = 1, label = colored_sheet
+    // page group: Draw
+    //
+main_Receiver_130_out_1[cache: 0] = colored_sheet;
+    // 
+    // node Toggle[44]: x = 17, y = 12, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_44"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Isosurface
+    // toggle : 0
+    //
+    // 
+    // node Receiver[155]: x = 126, y = 10, inputs = 1, label = z_axis
+    // page group: Isosurface
+    //
+main_Receiver_155_out_1[cache: 0] = z_axis;
+    // 
+    // node Route[104]: x = 57, y = 86, inputs = 2, outputs = 2, label = Route
+    // page group: Isosurface
+    //
+main_Route_104_out_1,
+main_Route_104_out_2 = 
+    Route(
+    main_Toggle_44_out_1,
+    main_Receiver_155_out_1
+    ) [instance: 104, cache: 1];
+    // 
+    // node Integer[7]: x = 161, y = 90, inputs = 11, label = Integer
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Integer_7"
+    // input[3]: defaulting = 0, visible = 0, type = 1, value = 500 
+    // input[5]: defaulting = 1, visible = 0, type = 1, value = 1
+    // input[6]: defaulting = 1, visible = 0, type = 1, value = 1000000
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 0
+    // output[1]: visible = 1, type = 1, value = 500 
+    // page group: Isosurface
+    //
+    // 
+    // node Isosurface[1]: x = 56, y = 182, inputs = 6, label = Isosurface
+    // page group: Isosurface
+    //
+main_Isosurface_1_out_1 = 
+    Isosurface(
+    main_Route_104_out_1,
+    main_Isosurface_1_in_2,
+    main_Integer_7_out_1,
+    main_Isosurface_1_in_4,
+    main_Isosurface_1_in_5,
+    main_Isosurface_1_in_6
+    ) [instance: 1, cache: 1];
+    // 
+    // node Receiver[136]: x = 149, y = 182, inputs = 1, label = ColorMap
+    // page group: Isosurface
+    //
+main_Receiver_136_out_1[cache: 0] = ColorMap;
+    // 
+    // node Color[3]: x = 148, y = 272, inputs = 5, label = Color
+    // page group: Isosurface
+    //
+main_Color_3_out_1 = 
+    Color(
+    main_Isosurface_1_out_1,
+    main_Receiver_136_out_1,
+    main_Color_3_in_3,
+    main_Color_3_in_4,
+    main_Color_3_in_5
+    ) [instance: 3, cache: 1];
+    // 
+    // node Transmitter[72]: x = 156, y = 361, inputs = 1, label = Isocolor
+    // page group: Isosurface
+    //
+Isocolor = main_Color_3_out_1;
+    // 
+    // node Receiver[133]: x = 199, y = 1, inputs = 1, label = Isocolor
+    // page group: Draw
+    //
+main_Receiver_133_out_1[cache: 0] = Isocolor;
+    // 
+    // node Toggle[43]: x = 21, y = 14, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_43"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 1
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 1
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 1
+    // page group: Rubersheet
+    // toggle : 1
+    //
+    // 
+    // node Receiver[154]: x = 126, y = 12, inputs = 1, label = z_axis
+    // page group: Rubersheet
+    //
+main_Receiver_154_out_1[cache: 0] = z_axis;
+    // 
+    // node Route[106]: x = 82, y = 92, inputs = 2, outputs = 2, label = Route
+    // page group: Rubersheet
+    //
+main_Route_106_out_1,
+main_Route_106_out_2 = 
+    Route(
+    main_Toggle_43_out_1,
+    main_Receiver_154_out_1
+    ) [instance: 106, cache: 1];
+    // 
+    // node RubberSheet[5]: x = 165, y = 173, inputs = 4, label = RubberSheet
+    // input[2]: defaulting = 0, visible = 1, type = 5, value = 1.0
+    // page group: Rubersheet
+    //
+main_RubberSheet_5_out_1 = 
+    RubberSheet(
+    main_Route_106_out_1,
+    main_RubberSheet_5_in_2,
+    main_RubberSheet_5_in_3,
+    main_RubberSheet_5_in_4
+    ) [instance: 5, cache: 1];
+    // 
+    // node Replace[3]: x = 82, y = 243, inputs = 4, label = Replace
+    // input[3]: defaulting = 0, visible = 1, type = 32, value = "positions"
+    // input[4]: defaulting = 0, visible = 0, type = 32, value = "positions"
+    // page group: Rubersheet
+    //
+main_Replace_3_out_1 = 
+    Replace(
+    main_Route_106_out_1,
+    main_RubberSheet_5_out_1,
+    main_Replace_3_in_3,
+    main_Replace_3_in_4
+    ) [instance: 3, cache: 1];
+    // 
+    // node Receiver[603]: x = 225, y = 258, inputs = 1, label = ColorMap
+    // page group: Rubersheet
+    //
+main_Receiver_603_out_1[cache: 0] = ColorMap;
+    // 
+    // node Color[2]: x = 175, y = 348, inputs = 5, label = Color
+    // input[3]: defaulting = 1, visible = 1, type = 5, value = 2.0
+    // page group: Rubersheet
+    //
+main_Color_2_out_1 = 
+    Color(
+    main_Replace_3_out_1,
+    main_Receiver_603_out_1,
+    main_Color_2_in_3,
+    main_Color_2_in_4,
+    main_Color_2_in_5
+    ) [instance: 2, cache: 1];
+    // 
+    // node Transmitter[63]: x = 169, y = 428, inputs = 1, label = Rubbercolor
+    // page group: Rubersheet
+    //
+Rubbercolor = main_Color_2_out_1;
+    // 
+    // node Receiver[134]: x = 306, y = 2, inputs = 1, label = Rubbercolor
+    // page group: Draw
+    //
+main_Receiver_134_out_1[cache: 0] = Rubbercolor;
+    // 
+    // node Collect[24]: x = 259, y = 89, inputs = 2, label = Collect
+    // page group: Draw
+    //
+main_Collect_24_out_1 = 
+    Collect(
+    main_Receiver_133_out_1,
+    main_Receiver_134_out_1
+    ) [instance: 24, cache: 1];
+    // 
+    // node Collect[25]: x = 245, y = 166, inputs = 2, label = Collect
+    // page group: Draw
+    //
+main_Collect_25_out_1 = 
+    Collect(
+    main_Receiver_130_out_1,
+    main_Collect_24_out_1
+    ) [instance: 25, cache: 1];
+    // 
+    // node Vector[1]: x = 347, y = 166, inputs = 11, label = Vector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Vector_1"
+    // input[3]: defaulting = 0, visible = 0, type = 8, value = [ 1 1 1 ]
+    // input[5]: defaulting = 1, visible = 0, type = 8, value = [ 0.0001 0.0001 0.0001 ]
+    // input[6]: defaulting = 1, visible = 0, type = 8, value = [ 1000000.0 1000000.0 1000000.0 ]
+    // input[7]: defaulting = 1, visible = 0, type = 8, value = [       1        1        1]
+    // input[9]: defaulting = 1, visible = 0, type = 8, value = [ 4.0 4.0 4.0 ]
+    // output[1]: visible = 1, type = 8, value = [ 1 1 1 ]
+    // page group: Draw
+    //
+    // 
+    // node Scale[19]: x = 294, y = 253, inputs = 2, label = Scale
+    // input[2]: defaulting = 1, visible = 1, type = 8, value = [2 1 1]
+    // page group: Draw
+    //
+main_Scale_19_out_1 = 
+    Scale(
+    main_Collect_25_out_1,
+    main_Vector_1_out_1
+    ) [instance: 19, cache: 1];
+    // 
+    // node Toggle[41]: x = 411, y = 80, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_41"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Draw
+    // toggle : 0
+    //
+    // 
+    // node Receiver[594]: x = 465, y = 0, inputs = 1, label = ColorMap
+    // page group: Draw
+    //
+main_Receiver_594_out_1[cache: 0] = ColorMap;
+    // 
+    // node String[7]: x = 572, y = 0, inputs = 0, label = String
+    // output[1]: visible = 1, type = 32, value = " "
+    // page group: Draw
+    //
+    // 
+    // node Selector[20]: x = 642, y = 2, inputs = 7, label = Background Color
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_20"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Black" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "black" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Black" "Grey" "Grey50" "White" "Yellow" "Orange" "Red" "Green" "Blue" "Purple" "Pink" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 1 0 0 0 }
+    // output[1]: visible = 1, type = 32, value = "black" 
+    // output[2]: visible = 1, type = 32, value = "Black" 
+    // page group: Draw
+    //
+    // 
+    // node Scalar[28]: x = 731, y = 2, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_28"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 2.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = -1000000.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 1000000.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 5
+    // output[1]: visible = 1, type = 5, value = 2.0 
+    // page group: Draw
+    //
+    // 
+    // node ColorBar[1]: x = 488, y = 82, inputs = 16, label = ColorBar
+    // input[5]: defaulting = 1, visible = 0, type = 1, value = 15
+    // input[9]: defaulting = 1, visible = 1, type = 16777248, value = {"black"}
+    // input[10]: defaulting = 0, visible = 0, type = 16777248, value = {"ticks", "labels"}
+    // input[11]: defaulting = 1, visible = 1, type = 5, value = 1.0
+    // input[12]: defaulting = 0, visible = 0, type = 32, value = "area"
+    // input[13]: defaulting = 1, visible = 0, type = 16777221, value = { 50.0 }
+    // input[16]: defaulting = 1, visible = 0, type = 1, value = 10
+    // page group: Draw
+    //
+main_ColorBar_1_out_1 = 
+    ColorBar(
+    main_Receiver_594_out_1,
+    main_ColorBar_1_in_2,
+    main_ColorBar_1_in_3,
+    main_ColorBar_1_in_4,
+    main_ColorBar_1_in_5,
+    main_ColorBar_1_in_6,
+    main_ColorBar_1_in_7,
+    main_String_7_out_1,
+    main_Selector_20_out_1,
+    main_ColorBar_1_in_10,
+    main_Scalar_28_out_1,
+    main_ColorBar_1_in_12,
+    main_ColorBar_1_in_13,
+    main_ColorBar_1_in_14,
+    main_ColorBar_1_in_15,
+    main_ColorBar_1_in_16
+    ) [instance: 1, cache: 1];
+    // 
+    // node Route[101]: x = 459, y = 165, inputs = 2, outputs = 2, label = Route
+    // page group: Draw
+    //
+main_Route_101_out_1,
+main_Route_101_out_2 = 
+    Route(
+    main_Toggle_41_out_1,
+    main_ColorBar_1_out_1
+    ) [instance: 101, cache: 1];
+    // 
+    // node Collect[144]: x = 375, y = 330, inputs = 2, label = Collect
+    // page group: Draw
+    //
+main_Collect_144_out_1 = 
+    Collect(
+    main_Scale_19_out_1,
+    main_Route_101_out_1
+    ) [instance: 144, cache: 1];
+    // 
+    // node Transmitter[26]: x = 416, y = 424, inputs = 1, label = tout_graph
+    // page group: Draw
+    //
+tout_graph = main_Collect_144_out_1;
+    // 
+    // node Receiver[32]: x = 102, y = 523, inputs = 1, label = tout_graph
+    // page group: Image
+    //
+main_Receiver_32_out_1[cache: 0] = tout_graph;
+    // 
+    // node Selector[5]: x = 199, y = 501, inputs = 7, label = Render Mode
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_5"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Software" 
+    // input[3]: defaulting = 0, visible = 0, type = 29, value = 1 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Software" "Hardware" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 0 }
+    // output[1]: visible = 1, type = 29, value = 1 
+    // output[2]: visible = 1, type = 32, value = "Software" 
+    // page group: Image
+    //
+    // 
+    // node Reset[2]: x = 157, y = 319, inputs = 6, label = Reset
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "main_Reset_2_out_1"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 0, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 0, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node Selector[8]: x = 226, y = 253, inputs = 7, label = Background Color
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_8"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "White" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "white" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Black" "Grey" "Grey50" "White" "Yellow" "Orange" "Red" "Green" "Blue" "Purple" "Pink" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 1 0 0 0 }
+    // output[1]: visible = 1, type = 32, value = "white" 
+    // output[2]: visible = 1, type = 32, value = "White" 
+    // page group: Image
+    //
+    // 
+    // node Toggle[1]: x = 366, y = 228, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_1"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node String[1]: x = 317, y = 150, inputs = 0, label = String
+    // output[1]: visible = 1, type = 32, value = "3D-draw"
+    // page group: Image
+    //
+    // 
+    // node String[2]: x = 414, y = 85, inputs = 0, label = String
+    // output[1]: visible = 1, type = 32, value = "tiff"
+    // page group: Image
+    //
+    // 
+    // node Integer[1]: x = 478, y = 0, inputs = 11, label = Integer
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Integer_1"
+    // input[3]: defaulting = 0, visible = 0, type = 1, value = 600 
+    // input[5]: defaulting = 1, visible = 0, type = 1, value = -1000000
+    // input[6]: defaulting = 1, visible = 0, type = 1, value = 1000000
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 0
+    // output[1]: visible = 1, type = 1, value = 600 
+    // page group: Image
+    //
+    // 
+    // node Scalar[2]: x = 552, y = 34, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_2"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 1.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = -1000000.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 1000000.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 5
+    // output[1]: visible = 1, type = 5, value = 1.0 
+    // page group: Image
+    //
+    // 
+    // node Toggle[21]: x = 590, y = 129, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_21"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node Receiver[44]: x = 76, y = 42, inputs = 1, label = x_axis_name
+    // page group: Axis_names
+    //
+main_Receiver_44_out_1[cache: 0] = x_axis_name;
+    // 
+    // node Receiver[45]: x = 171, y = 42, inputs = 1, label = y_axis_name
+    // page group: Axis_names
+    //
+main_Receiver_45_out_1[cache: 0] = y_axis_name;
+    // 
+    // node Transmitter[40]: x = 235, y = 347, inputs = 1, label = z_axis_name
+    // page group: z_axis_data
+    //
+z_axis_name = main_Selector_7_out_2;
+    // 
+    // node Receiver[46]: x = 265, y = 42, inputs = 1, label = z_axis_name
+    // page group: Axis_names
+    //
+main_Receiver_46_out_1[cache: 0] = z_axis_name;
+    // 
+    // node List[1]: x = 180, y = 173, inputs = 3, label = List
+    // page group: Axis_names
+    //
+main_List_1_out_1 = 
+    List(
+    main_Receiver_44_out_1,
+    main_Receiver_45_out_1,
+    main_Receiver_46_out_1
+    ) [instance: 1, cache: 1];
+    // 
+    // node Transmitter[42]: x = 142, y = 271, inputs = 1, label = the_three_dimensions
+    // page group: Axis_names
+    //
+the_three_dimensions = main_List_1_out_1;
+    // 
+    // node Receiver[135]: x = 652, y = 184, inputs = 1, label = the_three_dimensions
+    // page group: Image
+    //
+main_Receiver_135_out_1[cache: 0] = the_three_dimensions;
+    // 
+    // node Integer[3]: x = 731, y = 255, inputs = 11, label = Integer
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Integer_3"
+    // input[3]: defaulting = 0, visible = 0, type = 1, value = 50 
+    // input[5]: defaulting = 1, visible = 0, type = 1, value = 1
+    // input[6]: defaulting = 1, visible = 0, type = 1, value = 100
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 0
+    // output[1]: visible = 1, type = 1, value = 50 
+    // page group: Image
+    //
+    // 
+    // node Toggle[9]: x = 774, y = 319, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_9"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node Selector[2]: x = 38, y = 26, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_2"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "White" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "white" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Black" "Grey" "Grey50" "White" "Yellow" "Orange" "Red" "Green" "Blue" "Purple" "Pink" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1, 1, 0, 0, 0 }
+    // output[1]: visible = 1, type = 32, value = "white" 
+    // output[2]: visible = 1, type = 32, value = "White" 
+    // page group: Axis
+    //
+    // 
+    // node Selector[17]: x = 139, y = 25, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_17"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Grey" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "grey" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Black" "Grey" "Grey50" "White" "Yellow" "Orange" "Red" "Green" "Blue" "Purple" "Pink" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 1 0 0 0 }
+    // output[1]: visible = 1, type = 32, value = "grey" 
+    // output[2]: visible = 1, type = 32, value = "Grey" 
+    // page group: Axis
+    //
+    // 
+    // node List[2]: x = 91, y = 138, inputs = 2, label = List
+    // page group: Axis
+    //
+main_List_2_out_1 = 
+    List(
+    main_Selector_2_out_1,
+    main_Selector_17_out_1
+    ) [instance: 2, cache: 1];
+    // 
+    // node Selector[18]: x = 236, y = 25, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_18"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Grey50" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "grey50" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Black" "Grey" "Grey50" "White" "Yellow" "Orange" "Red" "Green" "Blue" "Purple" "Pink" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 1 0 0 0 }
+    // output[1]: visible = 1, type = 32, value = "grey50" 
+    // output[2]: visible = 1, type = 32, value = "Grey50" 
+    // page group: Axis
+    //
+    // 
+    // node Selector[19]: x = 330, y = 25, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_19"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Black" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "black" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Black" "Grey" "Grey50" "White" "Yellow" "Orange" "Red" "Green" "Blue" "Purple" "Pink" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 1 0 0 0 }
+    // output[1]: visible = 1, type = 32, value = "black" 
+    // output[2]: visible = 1, type = 32, value = "Black" 
+    // page group: Axis
+    //
+    // 
+    // node List[3]: x = 275, y = 133, inputs = 2, label = List
+    // page group: Axis
+    //
+main_List_3_out_1 = 
+    List(
+    main_Selector_18_out_1,
+    main_Selector_19_out_1
+    ) [instance: 3, cache: 1];
+    // 
+    // node List[4]: x = 191, y = 231, inputs = 2, label = List
+    // page group: Axis
+    //
+main_List_4_out_1 = 
+    List(
+    main_List_2_out_1,
+    main_List_3_out_1
+    ) [instance: 4, cache: 1];
+    // 
+    // node Transmitter[279]: x = 177, y = 323, inputs = 1, label = AxisColors
+    // page group: Axis
+    //
+AxisColors = main_List_4_out_1;
+    // 
+    // node Receiver[597]: x = 892, y = 279, inputs = 1, label = AxisColors
+    // page group: Image
+    //
+main_Receiver_597_out_1[cache: 0] = AxisColors;
+    // 
+    // node Scalar[9]: x = 814, y = 390, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_9"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 1.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = 0.1
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 5.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 2
+    // output[1]: visible = 1, type = 5, value = 1.0 
+    // page group: Image
+    //
+    // 
+    // node Selector[3]: x = 853, y = 463, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_3"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Rotate" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "rotate" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Pick" "Rotate" "Zoom" "Cursors" "Navigate" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 2, 0, 1 }
+    // output[1]: visible = 1, type = 32, value = "rotate" 
+    // output[2]: visible = 1, type = 32, value = "Rotate" 
+    // page group: Image
+    //
+    // 
+    // node Image[1]: x = 265, y = 599, inputs = 49, label = MainImage
+    // input[1]: defaulting = 0, visible = 0, type = 67108863, value = "Image_1"
+    // input[4]: defaulting = 0, visible = 0, type = 1, value = 1
+    // input[5]: defaulting = 0, visible = 0, type = 8, value = [4.8025 12.525 4.63136]
+    // input[6]: defaulting = 0, visible = 0, type = 8, value = [4.8025 12.525 37.3214]
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 32.9045
+    // input[8]: defaulting = 0, visible = 0, type = 1, value = 784
+    // input[9]: defaulting = 0, visible = 0, type = 5, value = 0.867985
+    // input[10]: defaulting = 0, visible = 0, type = 8, value = [0 1 0]
+    // input[11]: defaulting = 0, visible = 0, type = 5, value = 53.4304
+    // input[12]: defaulting = 0, visible = 0, type = 1, value = 1
+    // input[14]: defaulting = 0, visible = 0, type = 1, value = 1
+    // input[15]: defaulting = 0, visible = 0, type = 32, value = "none"
+    // input[16]: defaulting = 1, visible = 0, type = 32, value = "none"
+    // input[17]: defaulting = 0, visible = 0, type = 1, value = 1
+    // input[18]: defaulting = 0, visible = 0, type = 1, value = 1
+    // input[19]: defaulting = 1, visible = 1, type = 1, value = 1
+    // input[20]: defaulting = 1, visible = 1, type = 64, value = NULL
+    // input[21]: visible = 1
+    // input[22]: defaulting = 1, visible = 1, type = 32, value = "white"
+    // input[23]: defaulting = 0, visible = 1, type = 5, value = 0.1
+    // input[25]: defaulting = 1, visible = 1, type = 32, value = "3D-draw"
+    // input[26]: defaulting = 1, visible = 1, type = 32, value = "tiff"
+    // input[27]: defaulting = 1, visible = 1, type = 1, value = 600
+    // input[28]: defaulting = 1, visible = 1, type = 5, value = 1.0
+    // input[29]: defaulting = 1, visible = 1, type = 3, value = 0
+    // input[30]: defaulting = 1, visible = 1, type = 16777248, value = {" "}
+    // input[31]: defaulting = 1, visible = 1, type = 1, value = 50
+    // input[32]: defaulting = 1, visible = 0, type = 16777224, value = NULL
+    // input[33]: defaulting = 0, visible = 1, type = 3, value = 0
+    // input[34]: defaulting = 0, visible = 0, type = 3, value = 1
+    // input[35]: defaulting = 1, visible = 0, type = 8, value = NULL
+    // input[36]: defaulting = 1, visible = 1, type = 3, value = 0
+    // input[37]: defaulting = 1, visible = 1, type = 16777248, value = {"white", "grey", "grey50", "black"}
+    // input[38]: defaulting = 0, visible = 0, type = 16777248, value = {"background", "grid", "ticks", "labels"}
+    // input[39]: defaulting = 1, visible = 1, type = 5, value = 1.0
+    // input[40]: defaulting = 0, visible = 0, type = 32, value = "area"
+    // input[41]: defaulting = 1, visible = 1, type = 32, value = "rotate"
+    // input[42]: defaulting = 0, visible = 0, type = 32, value = "Main Image"
+    // page group: Image
+    // title: value = Main Image
+    // depth: value = 24
+    // window: position = (0.1381,0.0876), size = 0.4750x0.6876, screen = 0
+    // internal caching: 1
+    //
+main_Image_1_out_1,
+main_Image_1_out_2,
+main_Image_1_out_3 = 
+    Image(
+    main_Image_1_in_1,
+    main_Receiver_32_out_1,
+    main_Image_1_in_3,
+    main_Image_1_in_4,
+    main_Image_1_in_5,
+    main_Image_1_in_6,
+    main_Image_1_in_7,
+    main_Image_1_in_8,
+    main_Image_1_in_9,
+    main_Image_1_in_10,
+    main_Image_1_in_11,
+    main_Image_1_in_12,
+    main_Image_1_in_13,
+    main_Image_1_in_14,
+    main_Image_1_in_15,
+    main_Image_1_in_16,
+    main_Image_1_in_17,
+    main_Image_1_in_18,
+    main_Selector_5_out_1,
+    main_Image_1_in_20,
+    main_Reset_2_out_1,
+    main_Selector_8_out_1,
+    main_Image_1_in_23,
+    main_Toggle_1_out_1,
+    main_String_1_out_1,
+    main_String_2_out_1,
+    main_Integer_1_out_1,
+    main_Scalar_2_out_1,
+    main_Toggle_21_out_1,
+    main_Receiver_135_out_1,
+    main_Integer_3_out_1,
+    main_Image_1_in_32,
+    main_Image_1_in_33,
+    main_Image_1_in_34,
+    main_Image_1_in_35,
+    main_Toggle_9_out_1,
+    main_Receiver_597_out_1,
+    main_Image_1_in_38,
+    main_Scalar_9_out_1,
+    main_Image_1_in_40,
+    main_Selector_3_out_1,
+    main_Image_1_in_42,
+    main_Image_1_in_43,
+    main_Image_1_in_44,
+    main_Image_1_in_45,
+    main_Image_1_in_46,
+    main_Image_1_in_47,
+    main_Image_1_in_48,
+    main_Image_1_in_49
+    ) [instance: 1, cache: 1];
+    // 
+    // node Transmitter[156]: x = 318, y = 673, inputs = 1, label = Image
+    // page group: Image
+    //
+Image = main_Image_1_out_1;
+    // 
+    // node Receiver[376]: x = 99, y = 275, inputs = 1, label = Image
+    // page group: Movie
+    //
+main_Receiver_376_out_1[cache: 0] = Image;
+    // 
+    // node Route[10]: x = 56, y = 365, inputs = 2, outputs = 2, label = Route
+    // page group: Movie
+    //
+main_Route_10_out_1,
+main_Route_10_out_2 = 
+    Route(
+    main_Toggle_18_out_1,
+    main_Receiver_376_out_1
+    ) [instance: 10, cache: 1];
+    // 
+    // node Scalar[26]: x = 96, y = 99, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_26"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 0.5 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = -1000000.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 1000000.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 5
+    // output[1]: visible = 1, type = 5, value = 0.5 
+    // page group: Movie
+    //
+    // 
+    // node Integer[5]: x = 713, y = 17, inputs = 11, label = Integer
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Integer_5"
+    // input[3]: defaulting = 0, visible = 0, type = 1, value = 180 
+    // input[5]: defaulting = 1, visible = 0, type = 1, value = -1000000
+    // input[6]: defaulting = 1, visible = 0, type = 1, value = 1000000
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 0
+    // output[1]: visible = 1, type = 1, value = 180 
+    // page group: Movie
+    //
+    // 
+    // node Compute[206]: x = 723, y = 99, inputs = 3, label = Compute
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "$0-2"
+    // page group: Movie
+    // expression: value = a-2
+    // name[2]: value = a
+    // name[3]: value = b
+    //
+main_Compute_206_out_1 = 
+    Compute(
+    main_Compute_206_in_1,
+    main_Integer_5_out_1,
+    main_Compute_206_in_3
+    ) [instance: 206, cache: 1];
+    // 
+    // node Sequencer[1]: x = 697, y = 177, inputs = 7, label = Sequencer
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Sequencer_1"
+    // input[4]: defaulting = 0, visible = 1, type = 1, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 1, value = 178
+    // input[6]: defaulting = 0, visible = 0, type = 1, value = 1
+    // input[7]: defaulting = 0, visible = 0, type = 16777217, value = { 1 178 1 1 178 1 }
+    // page group: Movie
+    // vcr[1]: min = 1, max = 178, beg = 1, end = 178, cur = 37, inc = 1, loop = off, step = off, pal = off
+    // window: position = (0.7024,0.6581), size = 0.2702x0.0505, screen = 0
+    //
+    main_Sequencer_1_in_3 = @frame;
+main_Sequencer_1_out_1[cache: 2] = 
+    Sequencer(
+    main_Sequencer_1_in_1,
+    main_Sequencer_1_in_2,
+    main_Sequencer_1_in_3,
+    main_Sequencer_1_in_4,
+    main_Compute_206_out_1,
+    main_Sequencer_1_in_6,
+    main_Sequencer_1_in_7
+    ) [instance: 1, cache: 1];
+    // 
+    // node Transmitter[278]: x = 677, y = 259, inputs = 1, label = SequenceNumber
+    // page group: Movie
+    //
+SequenceNumber = main_Sequencer_1_out_1;
+    // 
+    // node Receiver[353]: x = 128, y = 16, inputs = 1, label = SequenceNumber
+    // page group: Movie
+    //
+main_Receiver_353_out_1[cache: 0] = SequenceNumber;
+    // 
+    // node Compute[208]: x = 104, y = 179, inputs = 3, label = Compute
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "$0*$1"
+    // page group: Movie
+    // expression: value = a*b
+    // name[2]: value = a
+    // name[3]: value = b
+    //
+main_Compute_208_out_1 = 
+    Compute(
+    main_Compute_208_in_1,
+    main_Scalar_26_out_1,
+    main_Receiver_353_out_1
+    ) [instance: 208, cache: 1];
+    // 
+    // node Scalar[27]: x = 285, y = 100, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_27"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 5.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = -1000000.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 1000000.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 5
+    // output[1]: visible = 1, type = 5, value = 5.0 
+    // page group: Movie
+    //
+    // 
+    // node Compute[209]: x = 259, y = 177, inputs = 3, label = Compute
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "$0*$1"
+    // page group: Movie
+    // expression: value = a*b
+    // name[2]: value = a
+    // name[3]: value = b
+    //
+main_Compute_209_out_1 = 
+    Compute(
+    main_Compute_209_in_1,
+    main_Receiver_353_out_1,
+    main_Scalar_27_out_1
+    ) [instance: 209, cache: 1];
+    // 
+    // node Direction[1]: x = 193, y = 321, inputs = 3, label = Direction
+    // input[2]: defaulting = 1, visible = 1, type = 5, value = 10.0
+    // input[3]: defaulting = 1, visible = 1, type = 5, value = -5.0
+    // page group: Movie
+    //
+main_Direction_1_out_1 = 
+    Direction(
+    main_Compute_208_out_1,
+    main_Compute_209_out_1,
+    main_Direction_1_in_3
+    ) [instance: 1, cache: 1];
+    // 
+    // node Scalar[12]: x = 301, y = 289, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_12"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 4.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = 0.1
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 200.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 1
+    // output[1]: visible = 1, type = 5, value = 4.0 
+    // page group: Movie
+    //
+    // 
+    // node Integer[6]: x = 372, y = 279, inputs = 11, label = Integer
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Integer_6"
+    // input[3]: defaulting = 0, visible = 0, type = 1, value = 600 
+    // input[5]: defaulting = 1, visible = 0, type = 1, value = -1000000
+    // input[6]: defaulting = 1, visible = 0, type = 1, value = 1000000
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 0
+    // output[1]: visible = 1, type = 1, value = 600 
+    // page group: Movie
+    //
+    // 
+    // node Scalar[13]: x = 442, y = 282, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_13"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 1.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = -1000000.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 1000000.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 5
+    // output[1]: visible = 1, type = 5, value = 1.0 
+    // page group: Movie
+    //
+    // 
+    // node Selector[11]: x = 504, y = 282, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_11"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "Perspective" 
+    // input[3]: defaulting = 0, visible = 0, type = 29, value = 1 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "Perspective" "Orthographic" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 0 }
+    // output[1]: visible = 1, type = 29, value = 1 
+    // output[2]: visible = 1, type = 32, value = "Perspective" 
+    // page group: Movie
+    //
+    // 
+    // node Scalar[15]: x = 579, y = 317, inputs = 11, label = Scalar
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Scalar_15"
+    // input[3]: defaulting = 0, visible = 0, type = 5, value = 60.0 
+    // input[5]: defaulting = 1, visible = 0, type = 5, value = -1000000.0
+    // input[6]: defaulting = 1, visible = 0, type = 5, value = 1000000.0
+    // input[7]: defaulting = 1, visible = 0, type = 5, value = 1.0
+    // input[9]: defaulting = 1, visible = 0, type = 1, value = 5
+    // output[1]: visible = 1, type = 5, value = 60.0 
+    // page group: Movie
+    //
+    // 
+    // node Transmitter[281]: x = 246, y = 343, inputs = 1, label = tomovie
+    // page group: Image
+    //
+tomovie = main_Selector_8_out_2;
+    // 
+    // node Receiver[599]: x = 649, y = 356, inputs = 1, label = tomovie
+    // page group: Movie
+    //
+main_Receiver_599_out_1[cache: 0] = tomovie;
+    // 
+    // node AutoCamera[1]: x = 342, y = 440, inputs = 9, label = AutoCamera
+    // input[3]: defaulting = 1, visible = 1, type = 5, value = 100.0
+    // input[4]: defaulting = 1, visible = 1, type = 1, value = 600
+    // input[5]: defaulting = 1, visible = 1, type = 5, value = 1.25
+    // input[6]: defaulting = 0, visible = 0, type = 8, value = [0 1 0]
+    // input[7]: defaulting = 1, visible = 1, type = 3, value = 1
+    // input[8]: defaulting = 1, visible = 1, type = 5, value = 70.0
+    // input[9]: visible = 1
+    // page group: Movie
+    //
+main_AutoCamera_1_out_1 = 
+    AutoCamera(
+    main_Route_10_out_1,
+    main_Direction_1_out_1,
+    main_Scalar_12_out_1,
+    main_Integer_6_out_1,
+    main_Scalar_13_out_1,
+    main_AutoCamera_1_in_6,
+    main_Selector_11_out_1,
+    main_Scalar_15_out_1,
+    main_Receiver_599_out_1
+    ) [instance: 1, cache: 1];
+    // 
+    // node Render[4]: x = 131, y = 520, inputs = 3, label = Render
+    // page group: Movie
+    //
+main_Render_4_out_1 = 
+    Render(
+    main_Route_10_out_1,
+    main_AutoCamera_1_out_1,
+    main_Render_4_in_3
+    ) [instance: 4, cache: 1];
+    // 
+    // node Display[5]: x = 210, y = 589, inputs = 8, label = Display
+    // input[5]: defaulting = 0, visible = 0, type = 32, value = "Movie2"
+    // page group: Movie
+    // depth: value = 24
+    // window: position = (0.0060,0.0286), size = 0.3893x0.5000, screen = 0
+    //
+main_Display_5_out_1[cache: 2] = 
+    Display(
+    main_Render_4_out_1,
+    main_Display_5_in_2,
+    main_Display_5_in_3,
+    main_Display_5_in_4,
+    main_Display_5_in_5,
+    main_Display_5_in_6,
+    main_Display_5_in_7,
+    main_Display_5_in_8
+    ) [instance: 5, cache: 1];
+    // 
+    // node Toggle[23]: x = 28, y = 7, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_23"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Export Data
+    // toggle : 0
+    //
+    // 
+    // node Receiver[402]: x = 84, y = 6, inputs = 1, label = imported_data
+    // page group: Export Data
+    //
+main_Receiver_402_out_1[cache: 0] = imported_data;
+    // 
+    // node Route[61]: x = 52, y = 94, inputs = 2, outputs = 2, label = Route
+    // page group: Export Data
+    //
+main_Route_61_out_1,
+main_Route_61_out_2 = 
+    Route(
+    main_Toggle_23_out_1,
+    main_Receiver_402_out_1
+    ) [instance: 61, cache: 1];
+    // 
+    // node FileSelector[2]: x = 120, y = 150, inputs = 0, label = FileSelector
+    // output[1]: visible = 1, type = 32, value = ""
+    // output[2]: visible = 1, type = 32, value = ""
+    // page group: Export Data
+    //
+    // 
+    // node Selector[10]: x = 229, y = 152, inputs = 7, label = Selector
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Selector_10"
+    // input[2]: defaulting = 0, visible = 0, type = 32, value = "dx" 
+    // input[3]: defaulting = 0, visible = 0, type = 32, value = "dx" 
+    // input[4]: defaulting = 1, visible = 1, type = 16777248, value = { "dx" "dx text" "vrml" }
+    // input[5]: defaulting = 1, visible = 0, type = 16777245, value = { 1 0 }
+    // output[1]: visible = 1, type = 32, value = "dx" 
+    // output[2]: visible = 1, type = 32, value = "dx" 
+    // page group: Export Data
+    //
+    // 
+    // node Export[1]: x = 106, y = 247, inputs = 3, label = Export
+    // page group: Export Data
+    //
+    Export(
+    main_Route_61_out_1,
+    main_FileSelector_2_out_1,
+    main_Selector_10_out_1
+    ) [instance: 1, cache: 1];
+    // 
+    // node Inquire[7]: x = 857, y = 546, inputs = 3, label = Inquire
+    // input[2]: defaulting = 0, visible = 1, type = 32, value = "string match"
+    // input[3]: defaulting = 0, visible = 1, type = 32, value = "cursors"
+    // page group: Image
+    //
+main_Inquire_7_out_1 = 
+    Inquire(
+    main_Selector_3_out_1,
+    main_Inquire_7_in_2,
+    main_Inquire_7_in_3
+    ) [instance: 7, cache: 1];
+    // 
+    // node Toggle[2]: x = 817, y = 13, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_2"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node ManageControlPanel[2]: x = 729, y = 96, inputs = 2, label = ManageControlPanel
+    // input[1]: defaulting = 0, visible = 1, type = 16777248, value = {"Drawing and Axis Settings"}
+    // page group: Image
+    //
+    ManageControlPanel(
+    main_ManageControlPanel_2_in_1,
+    main_Toggle_2_out_1
+    ) [instance: 2, cache: 1];
+    // 
+    // node Toggle[10]: x = 138, y = 27, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_10"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Saving
+    // toggle : 0
+    //
+    // 
+    // node ManageControlPanel[3]: x = 50, y = 136, inputs = 2, label = SavingDialog
+    // input[1]: defaulting = 0, visible = 1, type = 16777248, value = {"Saving Dialog"}
+    // page group: Saving
+    //
+    ManageControlPanel(
+    main_ManageControlPanel_3_in_1,
+    main_Toggle_10_out_1
+    ) [instance: 3, cache: 1];
+    // 
+    // node Toggle[20]: x = 94, y = 166, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_20"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value =  1  
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node ManageControlPanel[5]: x = 6, y = 256, inputs = 2, label = ManageControlPanel
+    // input[1]: defaulting = 0, visible = 1, type = 16777248, value = {"Animation Settings"}
+    // page group: Image
+    //
+    ManageControlPanel(
+    main_ManageControlPanel_5_in_1,
+    main_Toggle_20_out_1
+    ) [instance: 5, cache: 1];
+    // 
+    // node Toggle[24]: x = 994, y = 15, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_24"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1  
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node ManageControlPanel[6]: x = 906, y = 99, inputs = 2, label = ManageControlPanel
+    // input[1]: defaulting = 0, visible = 1, type = 16777248, value = {"Saving Data"}
+    // page group: Image
+    //
+    ManageControlPanel(
+    main_ManageControlPanel_6_in_1,
+    main_Toggle_24_out_1
+    ) [instance: 6, cache: 1];
+    // 
+    // node ManageControlPanel[7]: x = 779, y = 625, inputs = 2, label = ManageControlPanel
+    // input[1]: defaulting = 0, visible = 1, type = 16777248, value = {"Animation Settings"}
+    // page group: Image
+    //
+    ManageControlPanel(
+    main_ManageControlPanel_7_in_1,
+    main_Inquire_7_out_1
+    ) [instance: 7, cache: 1];
+    // 
+    // node Toggle[22]: x = 221, y = 3, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_22"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Image
+    // toggle : 0
+    //
+    // 
+    // node ManageSequencer[1]: x = 179, y = 80, inputs = 1, label = ManageSequencer
+    // page group: Image
+    //
+    ManageSequencer(
+    main_Toggle_22_out_1
+    ) [instance: 1, cache: 1];
+    // 
+    // node Transmitter[153]: x = 68, y = 597, inputs = 1, label = Movie2
+    // page group: Movie
+    //
+Movie2 = main_Render_4_out_1;
+    // 
+    // node Receiver[389]: x = 346, y = 31, inputs = 1, label = Movie2
+    // page group: Saving
+    //
+main_Receiver_389_out_1[cache: 0] = Movie2;
+    // 
+    // node Toggle[12]: x = 256, y = 34, inputs = 6, label = Toggle
+    // input[1]: defaulting = 0, visible = 0, type = 32, value = "Toggle_12"
+    // input[2]: defaulting = 0, visible = 0, type = 29, value = 0
+    // input[3]: defaulting = 0, visible = 0, type = 3, value = 0
+    // input[4]: defaulting = 1, visible = 1, type = 29, value = 1
+    // input[5]: defaulting = 1, visible = 1, type = 29, value = 0
+    // output[1]: visible = 1, type = 29, value = 0
+    // page group: Saving
+    // toggle : 0
+    //
+    // 
+    // node Route[7]: x = 310, y = 181, inputs = 2, outputs = 2, label = Route
+    // page group: Saving
+    //
+main_Route_7_out_1,
+main_Route_7_out_2 = 
+    Route(
+    main_Toggle_12_out_1,
+    main_Receiver_389_out_1
+    ) [instance: 7, cache: 1];
+    // 
+    // node Select[6]: x = 38, y = 198, inputs = 3, label = Select
+    // page group: x_axis_data
+    //
+main_Select_6_out_1 = 
+    Select(
+    main_Receiver_72_out_1,
+    main_Selector_9_out_1,
+    main_Select_6_in_3
+    ) [instance: 6, cache: 1];
+    // 
+    // node Select[14]: x = 74, y = 305, inputs = 3, label = Select
+    // page group: y_axis_data
+    //
+main_Select_14_out_1 = 
+    Select(
+    main_Select_5_out_1,
+    main_Selector_6_out_1,
+    main_Select_14_in_3
+    ) [instance: 14, cache: 1];
+    // 
+    // node String[5]: x = 385, y = 181, inputs = 0, label = String
+    // output[1]: visible = 1, type = 32, value = "3D-draw-m"
+    // page group: Saving
+    //
+    // 
+    // node String[6]: x = 441, y = 183, inputs = 0, label = String
+    // output[1]: visible = 1, type = 32, value = "miff"
+    // page group: Saving
+    //
+    // 
+    // node Transmitter[36]: x = 75, y = 389, inputs = 1, label = y_axis
+    // page group: y_axis_data
+    //
+y_axis = main_Select_14_out_1;
+    // 
+    // node Transmitter[57]: x = 39, y = 277, inputs = 1, label = x_axis
+    // page group: x_axis_data
+    //
+x_axis = main_Select_6_out_1;
+    // 
+    // node Transmitter[158]: x = 445, y = 668, inputs = 1, label = ImageCamera
+    // page group: Image
+    //
+ImageCamera = main_Image_1_out_2;
+    // 
+    // node Transmitter[160]: x = 941, y = 542, inputs = 1, label = DoFlyTrought
+    // page group: Image
+    //
+DoFlyTrought = main_Selector_3_out_1;
+    // 
+    // node Transmitter[161]: x = 745, y = 544, inputs = 1, label = DoPickMode
+    // page group: Image
+    //
+DoPickMode = main_Selector_3_out_1;
+    // 
+    // node Transmitter[169]: x = 302, y = 424, inputs = 1, label = ToMovie1
+    // page group: Draw
+    //
+ToMovie1 = main_Collect_144_out_1;
+    // 
+    // node Transmitter[280]: x = 307, y = 231, inputs = 1, label = tocolorbar
+    // page group: Axis
+    //
+tocolorbar = main_List_3_out_1;
+    // 
+    // node WriteImage[5]: x = 373, y = 324, inputs = 4, label = WriteImage
+    // page group: Saving
+    //
+    WriteImage(
+    main_Route_7_out_1,
+    main_String_5_out_1,
+    main_String_6_out_1,
+    main_WriteImage_5_in_4
+    ) [instance: 5, cache: 1];
+// network: end of macro body
+CacheScene(main_Image_1_in_1, main_Image_1_out_1, main_Image_1_out_2);
+}
+main_Toggle_18_in_1 = "Toggle_18";
+main_Toggle_18_in_2 = 0;
+main_Toggle_18_in_3 = 0;
+main_Toggle_18_in_4 = NULL;
+main_Toggle_18_in_5 = NULL;
+main_Toggle_18_in_6 = NULL;
+main_Toggle_18_out_1 = 0;
+main_Toggle_42_in_1 = "Toggle_42";
+main_Toggle_42_in_2 = 0;
+main_Toggle_42_in_3 = 0;
+main_Toggle_42_in_4 = NULL;
+main_Toggle_42_in_5 = NULL;
+main_Toggle_42_in_6 = NULL;
+main_Toggle_42_out_1 = 0;
+main_Toggle_45_in_1 = "Toggle_45";
+main_Toggle_45_in_2 = 0;
+main_Toggle_45_in_3 = 0;
+main_Toggle_45_in_4 = NULL;
+main_Toggle_45_in_5 = NULL;
+main_Toggle_45_in_6 = NULL;
+main_Toggle_45_out_1 = 0;
+main_FileSelector_3_out_1 = "";
+main_Import_2_in_2 = NULL;
+main_Import_2_in_3 = NULL;
+main_Import_2_in_4 = NULL;
+main_Import_2_in_5 = NULL;
+main_Import_2_in_6 = NULL;
+main_Import_2_out_1 = NULL;
+main_Route_107_out_1 = NULL;
+main_Transmitter_211_out_1 = NULL;
+main_Receiver_49_out_1 = NULL;
+main_Receiver_47_out_1 = NULL;
+main_Receiver_72_out_1 = NULL;
+main_Selector_9_in_1 = "Selector_9";
+main_Selector_9_in_2 = " " ;
+main_Selector_9_in_3 = 0 ;
+main_Selector_9_in_5 = NULL;
+main_Selector_9_in_6 = NULL;
+main_Selector_9_in_7 = NULL;
+main_Selector_9_out_1 = 0 ;
+main_Selector_9_out_2 = " " ;
+main_Transmitter_58_out_1 = NULL;
+main_Receiver_147_out_1 = NULL;
+main_Select_5_in_3 = 1;
+main_Select_5_out_1 = NULL;
+main_Selector_6_in_1 = "Selector_6";
+main_Selector_6_in_2 = " ";
+main_Selector_6_in_3 = 0 ;
+main_Selector_6_in_5 = NULL;
+main_Selector_6_in_6 = NULL;
+main_Selector_6_in_7 = NULL;
+main_Selector_6_out_1 = 0 ;
+main_Selector_6_out_2 = " " ;
+main_Transmitter_39_out_1 = NULL;
+main_Receiver_146_out_1 = NULL;
+main_Select_15_in_3 = 1;
+main_Select_15_out_1 = NULL;
+main_Receiver_157_out_1 = NULL;
+main_Select_45_in_3 = 1;
+main_Select_45_out_1 = NULL;
+main_Selector_7_in_1 = "Selector_7";
+main_Selector_7_in_2 = " " ;
+main_Selector_7_in_3 = 0 ;
+main_Selector_7_in_5 = NULL;
+main_Selector_7_in_6 = NULL;
+main_Selector_7_in_7 = NULL;
+main_Selector_7_out_1 = 0 ;
+main_Selector_7_out_2 = " " ;
+main_Select_7_in_3 = NULL;
+main_Select_7_out_1 = NULL;
+main_Transmitter_37_out_1 = NULL;
+main_Receiver_53_out_1 = NULL;
+main_Route_105_out_1 = NULL;
+main_Scalar_24_in_1 = "Scalar_24";
+main_Scalar_24_in_2 = NULL;
+main_Scalar_24_in_3 = 0.1 ;
+main_Scalar_24_in_4 = NULL;
+main_Scalar_24_in_5 = NULL;
+main_Scalar_24_in_6 = NULL;
+main_Scalar_24_in_7 = NULL;
+main_Scalar_24_in_8 = NULL;
+main_Scalar_24_in_9 = NULL;
+main_Scalar_24_in_10 = NULL;
+main_Scalar_24_in_11 = NULL;
+main_Scalar_24_out_1 = 0.1 ;
+main_AutoGlyph_1_in_2 = NULL;
+main_AutoGlyph_1_in_3 = NULL;
+main_AutoGlyph_1_in_5 = 1.0;
+main_AutoGlyph_1_in_6 = NULL;
+main_AutoGlyph_1_in_7 = NULL;
+main_AutoGlyph_1_out_1 = NULL;
+main_Colormap_4_in_1 = { [0.0 0.7029703] [0.76678445 0.0074074074] };
+main_Colormap_4_in_2 = { [0.0 1.0] [1.0 1.0] };
+main_Colormap_4_in_3 = { [0.0 1.0] [1.0 1.0] };
+main_Colormap_4_in_4 = { [0.0 1.0] [1.0 1.0] };
+main_Colormap_4_in_5 = "Colormap_4";
+main_Colormap_4_in_7 = NULL;
+main_Colormap_4_in_8 = NULL;
+main_Colormap_4_in_9 = NULL;
+main_Colormap_4_in_10 = NULL;
+main_Colormap_4_in_11 = NULL;
+main_Colormap_4_in_12 = { 0.0 9.2627201 };
+main_Colormap_4_in_13 = NULL;
+main_Colormap_4_in_14 = NULL;
+main_Colormap_4_in_15 = NULL;
+main_Colormap_4_in_16 = NULL;
+main_Colormap_4_in_17 = 0.0;
+main_Colormap_4_in_18 = 9.2627201;
+main_Colormap_4_in_19 = NULL;
+main_Colormap_4_out_1 = NULL;
+main_Transmitter_284_out_1 = NULL;
+main_Receiver_602_out_1 = NULL;
+main_Color_1_in_3 = NULL;
+main_Color_1_in_4 = NULL;
+main_Color_1_in_5 = NULL;
+main_Color_1_out_1 = NULL;
+main_Transmitter_5_out_1 = NULL;
+main_Receiver_130_out_1 = NULL;
+main_Toggle_44_in_1 = "Toggle_44";
+main_Toggle_44_in_2 = 0;
+main_Toggle_44_in_3 = 0;
+main_Toggle_44_in_4 = NULL;
+main_Toggle_44_in_5 = NULL;
+main_Toggle_44_in_6 = NULL;
+main_Toggle_44_out_1 = 0;
+main_Receiver_155_out_1 = NULL;
+main_Route_104_out_1 = NULL;
+main_Integer_7_in_1 = "Integer_7";
+main_Integer_7_in_2 = NULL;
+main_Integer_7_in_3 = 500 ;
+main_Integer_7_in_4 = NULL;
+main_Integer_7_in_5 = NULL;
+main_Integer_7_in_6 = NULL;
+main_Integer_7_in_7 = NULL;
+main_Integer_7_in_8 = NULL;
+main_Integer_7_in_9 = NULL;
+main_Integer_7_in_10 = NULL;
+main_Integer_7_in_11 = NULL;
+main_Integer_7_out_1 = 500 ;
+main_Isosurface_1_in_2 = NULL;
+main_Isosurface_1_in_4 = NULL;
+main_Isosurface_1_in_5 = NULL;
+main_Isosurface_1_in_6 = NULL;
+main_Isosurface_1_out_1 = NULL;
+main_Receiver_136_out_1 = NULL;
+main_Color_3_in_3 = NULL;
+main_Color_3_in_4 = NULL;
+main_Color_3_in_5 = NULL;
+main_Color_3_out_1 = NULL;
+main_Transmitter_72_out_1 = NULL;
+main_Receiver_133_out_1 = NULL;
+main_Toggle_43_in_1 = "Toggle_43";
+main_Toggle_43_in_2 = 1;
+main_Toggle_43_in_3 = 1;
+main_Toggle_43_in_4 = NULL;
+main_Toggle_43_in_5 = NULL;
+main_Toggle_43_in_6 = NULL;
+main_Toggle_43_out_1 = 1;
+main_Receiver_154_out_1 = NULL;
+main_Route_106_out_1 = NULL;
+main_RubberSheet_5_in_2 = 1.0;
+main_RubberSheet_5_in_3 = NULL;
+main_RubberSheet_5_in_4 = NULL;
+main_RubberSheet_5_out_1 = NULL;
+main_Replace_3_in_3 = "positions";
+main_Replace_3_in_4 = "positions";
+main_Replace_3_out_1 = NULL;
+main_Receiver_603_out_1 = NULL;
+main_Color_2_in_3 = NULL;
+main_Color_2_in_4 = NULL;
+main_Color_2_in_5 = NULL;
+main_Color_2_out_1 = NULL;
+main_Transmitter_63_out_1 = NULL;
+main_Receiver_134_out_1 = NULL;
+main_Collect_24_out_1 = NULL;
+main_Collect_25_out_1 = NULL;
+main_Vector_1_in_1 = "Vector_1";
+main_Vector_1_in_2 = NULL;
+main_Vector_1_in_3 = [ 1 1 1 ];
+main_Vector_1_in_4 = NULL;
+main_Vector_1_in_5 = NULL;
+main_Vector_1_in_6 = NULL;
+main_Vector_1_in_7 = NULL;
+main_Vector_1_in_8 = NULL;
+main_Vector_1_in_9 = NULL;
+main_Vector_1_in_10 = NULL;
+main_Vector_1_in_11 = NULL;
+main_Vector_1_out_1 = [ 1 1 1 ];
+main_Scale_19_out_1 = NULL;
+main_Toggle_41_in_1 = "Toggle_41";
+main_Toggle_41_in_2 = 0;
+main_Toggle_41_in_3 = 0;
+main_Toggle_41_in_4 = NULL;
+main_Toggle_41_in_5 = NULL;
+main_Toggle_41_in_6 = NULL;
+main_Toggle_41_out_1 = 0;
+main_Receiver_594_out_1 = NULL;
+main_String_7_out_1 = " ";
+main_Selector_20_in_1 = "Selector_20";
+main_Selector_20_in_2 = "Black" ;
+main_Selector_20_in_3 = "black" ;
+main_Selector_20_in_4 = NULL;
+main_Selector_20_in_5 = NULL;
+main_Selector_20_in_6 = NULL;
+main_Selector_20_in_7 = NULL;
+main_Selector_20_out_1 = "black" ;
+main_Scalar_28_in_1 = "Scalar_28";
+main_Scalar_28_in_2 = NULL;
+main_Scalar_28_in_3 = 2.0 ;
+main_Scalar_28_in_4 = NULL;
+main_Scalar_28_in_5 = NULL;
+main_Scalar_28_in_6 = NULL;
+main_Scalar_28_in_7 = NULL;
+main_Scalar_28_in_8 = NULL;
+main_Scalar_28_in_9 = NULL;
+main_Scalar_28_in_10 = NULL;
+main_Scalar_28_in_11 = NULL;
+main_Scalar_28_out_1 = 2.0 ;
+main_ColorBar_1_in_2 = NULL;
+main_ColorBar_1_in_3 = NULL;
+main_ColorBar_1_in_4 = NULL;
+main_ColorBar_1_in_5 = NULL;
+main_ColorBar_1_in_6 = NULL;
+main_ColorBar_1_in_7 = NULL;
+main_ColorBar_1_in_10 = {"ticks", "labels"};
+main_ColorBar_1_in_12 = "area";
+main_ColorBar_1_in_13 = NULL;
+main_ColorBar_1_in_14 = NULL;
+main_ColorBar_1_in_15 = NULL;
+main_ColorBar_1_in_16 = NULL;
+main_ColorBar_1_out_1 = NULL;
+main_Route_101_out_1 = NULL;
+main_Collect_144_out_1 = NULL;
+main_Transmitter_26_out_1 = NULL;
+main_Receiver_32_out_1 = NULL;
+main_Selector_5_in_1 = "Selector_5";
+main_Selector_5_in_2 = "Software" ;
+main_Selector_5_in_3 = 1 ;
+main_Selector_5_in_4 = NULL;
+main_Selector_5_in_5 = NULL;
+main_Selector_5_in_6 = NULL;
+main_Selector_5_in_7 = NULL;
+main_Selector_5_out_1 = 1 ;
+main_Reset_2_in_1 = "main_Reset_2_out_1";
+main_Reset_2_in_2 = 0;
+main_Reset_2_in_3 = 0;
+main_Reset_2_in_4 = NULL;
+main_Reset_2_in_5 = NULL;
+main_Reset_2_in_6 = NULL;
+main_Reset_2_out_1 = 0;
+main_Selector_8_in_1 = "Selector_8";
+main_Selector_8_in_2 = "White" ;
+main_Selector_8_in_3 = "white" ;
+main_Selector_8_in_4 = NULL;
+main_Selector_8_in_5 = NULL;
+main_Selector_8_in_6 = NULL;
+main_Selector_8_in_7 = NULL;
+main_Selector_8_out_1 = "white" ;
+main_Selector_8_out_2 = "White" ;
+main_Toggle_1_in_1 = "Toggle_1";
+main_Toggle_1_in_2 = 0;
+main_Toggle_1_in_3 = 0;
+main_Toggle_1_in_4 = NULL;
+main_Toggle_1_in_5 = NULL;
+main_Toggle_1_in_6 = NULL;
+main_Toggle_1_out_1 = 0;
+main_String_1_out_1 = "3D-draw";
+main_String_2_out_1 = "tiff";
+main_Integer_1_in_1 = "Integer_1";
+main_Integer_1_in_2 = NULL;
+main_Integer_1_in_3 = 600 ;
+main_Integer_1_in_4 = NULL;
+main_Integer_1_in_5 = NULL;
+main_Integer_1_in_6 = NULL;
+main_Integer_1_in_7 = NULL;
+main_Integer_1_in_8 = NULL;
+main_Integer_1_in_9 = NULL;
+main_Integer_1_in_10 = NULL;
+main_Integer_1_in_11 = NULL;
+main_Integer_1_out_1 = 600 ;
+main_Scalar_2_in_1 = "Scalar_2";
+main_Scalar_2_in_2 = NULL;
+main_Scalar_2_in_3 = 1.0 ;
+main_Scalar_2_in_4 = NULL;
+main_Scalar_2_in_5 = NULL;
+main_Scalar_2_in_6 = NULL;
+main_Scalar_2_in_7 = NULL;
+main_Scalar_2_in_8 = NULL;
+main_Scalar_2_in_9 = NULL;
+main_Scalar_2_in_10 = NULL;
+main_Scalar_2_in_11 = NULL;
+main_Scalar_2_out_1 = 1.0 ;
+main_Toggle_21_in_1 = "Toggle_21";
+main_Toggle_21_in_2 = 0;
+main_Toggle_21_in_3 = 0;
+main_Toggle_21_in_4 = NULL;
+main_Toggle_21_in_5 = NULL;
+main_Toggle_21_in_6 = NULL;
+main_Toggle_21_out_1 = 0;
+main_Receiver_44_out_1 = NULL;
+main_Receiver_45_out_1 = NULL;
+main_Transmitter_40_out_1 = NULL;
+main_Receiver_46_out_1 = NULL;
+main_List_1_out_1 = NULL;
+main_Transmitter_42_out_1 = NULL;
+main_Receiver_135_out_1 = NULL;
+main_Integer_3_in_1 = "Integer_3";
+main_Integer_3_in_2 = NULL;
+main_Integer_3_in_3 = 50 ;
+main_Integer_3_in_4 = NULL;
+main_Integer_3_in_5 = NULL;
+main_Integer_3_in_6 = NULL;
+main_Integer_3_in_7 = NULL;
+main_Integer_3_in_8 = NULL;
+main_Integer_3_in_9 = NULL;
+main_Integer_3_in_10 = NULL;
+main_Integer_3_in_11 = NULL;
+main_Integer_3_out_1 = 50 ;
+main_Toggle_9_in_1 = "Toggle_9";
+main_Toggle_9_in_2 = 0;
+main_Toggle_9_in_3 = 0;
+main_Toggle_9_in_4 = NULL;
+main_Toggle_9_in_5 = NULL;
+main_Toggle_9_in_6 = NULL;
+main_Toggle_9_out_1 = 0;
+main_Selector_2_in_1 = "Selector_2";
+main_Selector_2_in_2 = "White" ;
+main_Selector_2_in_3 = "white" ;
+main_Selector_2_in_4 = NULL;
+main_Selector_2_in_5 = NULL;
+main_Selector_2_in_6 = NULL;
+main_Selector_2_in_7 = NULL;
+main_Selector_2_out_1 = "white" ;
+main_Selector_17_in_1 = "Selector_17";
+main_Selector_17_in_2 = "Grey" ;
+main_Selector_17_in_3 = "grey" ;
+main_Selector_17_in_4 = NULL;
+main_Selector_17_in_5 = NULL;
+main_Selector_17_in_6 = NULL;
+main_Selector_17_in_7 = NULL;
+main_Selector_17_out_1 = "grey" ;
+main_List_2_out_1 = NULL;
+main_Selector_18_in_1 = "Selector_18";
+main_Selector_18_in_2 = "Grey50" ;
+main_Selector_18_in_3 = "grey50" ;
+main_Selector_18_in_4 = NULL;
+main_Selector_18_in_5 = NULL;
+main_Selector_18_in_6 = NULL;
+main_Selector_18_in_7 = NULL;
+main_Selector_18_out_1 = "grey50" ;
+main_Selector_19_in_1 = "Selector_19";
+main_Selector_19_in_2 = "Black" ;
+main_Selector_19_in_3 = "black" ;
+main_Selector_19_in_4 = NULL;
+main_Selector_19_in_5 = NULL;
+main_Selector_19_in_6 = NULL;
+main_Selector_19_in_7 = NULL;
+main_Selector_19_out_1 = "black" ;
+main_List_3_out_1 = NULL;
+main_List_4_out_1 = NULL;
+main_Transmitter_279_out_1 = NULL;
+main_Receiver_597_out_1 = NULL;
+main_Scalar_9_in_1 = "Scalar_9";
+main_Scalar_9_in_2 = NULL;
+main_Scalar_9_in_3 = 1.0 ;
+main_Scalar_9_in_4 = NULL;
+main_Scalar_9_in_5 = NULL;
+main_Scalar_9_in_6 = NULL;
+main_Scalar_9_in_7 = NULL;
+main_Scalar_9_in_8 = NULL;
+main_Scalar_9_in_9 = NULL;
+main_Scalar_9_in_10 = NULL;
+main_Scalar_9_in_11 = NULL;
+main_Scalar_9_out_1 = 1.0 ;
+main_Selector_3_in_1 = "Selector_3";
+main_Selector_3_in_2 = "Rotate" ;
+main_Selector_3_in_3 = "rotate" ;
+main_Selector_3_in_4 = NULL;
+main_Selector_3_in_5 = NULL;
+main_Selector_3_in_6 = NULL;
+main_Selector_3_in_7 = NULL;
+main_Selector_3_out_1 = "rotate" ;
+macro Image(
+        id,
+        object,
+        where,
+        useVector,
+        to,
+        from,
+        width,
+        resolution,
+        aspect,
+        up,
+        viewAngle,
+        perspective,
+        options,
+        buttonState = 1,
+        buttonUpApprox = "none",
+        buttonDownApprox = "none",
+        buttonUpDensity = 1,
+        buttonDownDensity = 1,
+        renderMode = 0,
+        defaultCamera,
+        reset,
+        backgroundColor,
+        throttle,
+        RECenable = 0,
+        RECfile,
+        RECformat,
+        RECresolution,
+        RECaspect,
+        AAenable = 0,
+        AAlabels,
+        AAticks,
+        AAcorners,
+        AAframe,
+        AAadjust,
+        AAcursor,
+        AAgrid,
+        AAcolors,
+        AAannotation,
+        AAlabelscale,
+        AAfont,
+        interactionMode,
+        title,
+        AAxTickLocs,
+        AAyTickLocs,
+        AAzTickLocs,
+        AAxTickLabels,
+        AAyTickLabels,
+        AAzTickLabels,
+        webOptions) -> (
+        object,
+        camera,
+        where)
+{
+    ImageMessage(
+        id,
+        backgroundColor,
+        throttle,
+        RECenable,
+        RECfile,
+        RECformat,
+        RECresolution,
+        RECaspect,
+        AAenable,
+        AAlabels,
+        AAticks,
+        AAcorners,
+        AAframe,
+        AAadjust,
+        AAcursor,
+        AAgrid,
+        AAcolors,
+        AAannotation,
+        AAlabelscale,
+        AAfont,
+        AAxTickLocs,
+        AAyTickLocs,
+        AAzTickLocs,
+        AAxTickLabels,
+        AAyTickLabels,
+        AAzTickLabels,
+        interactionMode,
+        title,
+        renderMode,
+        buttonUpApprox,
+        buttonDownApprox,
+        buttonUpDensity,
+        buttonDownDensity) [instance: 1, cache: 1];
+    autoCamera =
+        AutoCamera(
+            object,
+            "front",
+            object,
+            resolution,
+            aspect,
+            [0,1,0],
+            perspective,
+            viewAngle,
+            backgroundColor) [instance: 1, cache: 1];
+    realCamera =
+        Camera(
+            to,
+            from,
+            width,
+            resolution,
+            aspect,
+            up,
+            perspective,
+            viewAngle,
+            backgroundColor) [instance: 1, cache: 1];
+    coloredDefaultCamera = 
+	 UpdateCamera(defaultCamera,
+            background=backgroundColor) [instance: 1, cache: 1];
+    nullDefaultCamera =
+        Inquire(defaultCamera,
+            "is null + 1") [instance: 1, cache: 1];
+    resetCamera =
+        Switch(
+            nullDefaultCamera,
+            coloredDefaultCamera,
+            autoCamera) [instance: 1, cache: 1];
+    resetNull = 
+        Inquire(
+            reset,
+            "is null + 1") [instance: 2, cache: 1];
+    reset =
+        Switch(
+            resetNull,
+            reset,
+            0) [instance: 2, cache: 1];
+    whichCamera =
+        Compute(
+            "($0 != 0 || $1 == 0) ? 1 : 2",
+            reset,
+            useVector) [instance: 1, cache: 1];
+    camera = Switch(
+            whichCamera,
+            resetCamera,
+            realCamera) [instance: 3, cache: 1];
+    AAobject =
+        AutoAxes(
+            object,
+            camera,
+            AAlabels,
+            AAticks,
+            AAcorners,
+            AAframe,
+            AAadjust,
+            AAcursor,
+            AAgrid,
+            AAcolors,
+            AAannotation,
+            AAlabelscale,
+            AAfont,
+            AAxTickLocs,
+            AAyTickLocs,
+            AAzTickLocs,
+            AAxTickLabels,
+            AAyTickLabels,
+            AAzTickLabels) [instance: 1, cache: 1];
+    switchAAenable = Compute("$0+1",
+	     AAenable) [instance: 2, cache: 1];
+    object = Switch(
+	     switchAAenable,
+	     object,
+	     AAobject) [instance:4, cache: 1];
+    SWapproximation_options =
+        Switch(
+            buttonState,
+            buttonUpApprox,
+            buttonDownApprox) [instance: 5, cache: 1];
+    SWdensity_options =
+        Switch(
+            buttonState,
+            buttonUpDensity,
+            buttonDownDensity) [instance: 6, cache: 1];
+    HWapproximation_options =
+        Format(
+            "%s,%s",
+            buttonDownApprox,
+            buttonUpApprox) [instance: 1, cache: 1];
+    HWdensity_options =
+        Format(
+            "%d,%d",
+            buttonDownDensity,
+            buttonUpDensity) [instance: 2, cache: 1];
+    switchRenderMode = Compute(
+	     "$0+1",
+	     renderMode) [instance: 3, cache: 1];
+    approximation_options = Switch(
+	     switchRenderMode,
+            SWapproximation_options,
+	     HWapproximation_options) [instance: 7, cache: 1];
+    density_options = Switch(
+	     switchRenderMode,
+            SWdensity_options,
+            HWdensity_options) [instance: 8, cache: 1];
+    renderModeString = Switch(
+            switchRenderMode,
+            "software",
+            "hardware")[instance: 9, cache: 1];
+    object_tag = Inquire(
+            object,
+            "object tag")[instance: 3, cache: 1];
+    annoted_object =
+        Options(
+            object,
+            "send boxes",
+            0,
+            "cache",
+            1,
+            "object tag",
+            object_tag,
+            "ddcamera",
+            whichCamera,
+            "rendering approximation",
+            approximation_options,
+            "render every",
+            density_options,
+            "button state",
+            buttonState,
+            "rendering mode",
+            renderModeString) [instance: 1, cache: 1];
+    RECresNull =
+        Inquire(
+            RECresolution,
+            "is null + 1") [instance: 4, cache: 1];
+    ImageResolution =
+        Inquire(
+            camera,
+            "camera resolution") [instance: 5, cache: 1];
+    RECresolution =
+        Switch(
+            RECresNull,
+            RECresolution,
+            ImageResolution) [instance: 10, cache: 1];
+    RECaspectNull =
+        Inquire(
+            RECaspect,
+            "is null + 1") [instance: 6, cache: 1];
+    ImageAspect =
+        Inquire(
+            camera,
+            "camera aspect") [instance: 7, cache: 1];
+    RECaspect =
+        Switch(
+            RECaspectNull,
+            RECaspect,
+            ImageAspect) [instance: 11, cache: 1];
+    switchRECenable = Compute(
+          "$0 == 0 ? 1 : (($2 == $3) && ($4 == $5)) ? ($1 == 1 ? 2 : 3) : 4",
+            RECenable,
+            switchRenderMode,
+            RECresolution,
+            ImageResolution,
+            RECaspect,
+	     ImageAspect) [instance: 4, cache: 1];
+    NoRECobject, RECNoRerenderObject, RECNoRerHW, RECRerenderObject = Route(switchRECenable, annoted_object);
+    Display(
+        NoRECobject,
+        camera,
+        where,
+        throttle) [instance: 1, cache: 1];
+    image =
+        Render(
+            RECNoRerenderObject,
+            camera) [instance: 1, cache: 1];
+    Display(
+        image,
+        NULL,
+        where,
+        throttle) [instance: 2, cache: 1];
+    WriteImage(
+        image,
+        RECfile,
+        RECformat) [instance: 1, cache: 1];
+    rec_where = Display(
+        RECNoRerHW,
+        camera,
+        where,
+        throttle) [instance: 1, cache: 0];
+    rec_image = ReadImageWindow(
+        rec_where) [instance: 1, cache: 1];
+    WriteImage(
+        rec_image,
+        RECfile,
+        RECformat) [instance: 1, cache: 1];
+    RECupdateCamera =
+	UpdateCamera(
+	    camera,
+	    resolution=RECresolution,
+	    aspect=RECaspect) [instance: 2, cache: 1];
+    Display(
+        RECRerenderObject,
+        camera,
+        where,
+        throttle) [instance: 1, cache: 1];
+    RECRerenderObject =
+	ScaleScreen(
+	    RECRerenderObject,
+	    NULL,
+	    RECresolution,
+	    camera) [instance: 1, cache: 1];
+    image =
+        Render(
+            RECRerenderObject,
+            RECupdateCamera) [instance: 2, cache: 1];
+    WriteImage(
+        image,
+        RECfile,
+        RECformat) [instance: 2, cache: 1];
+}
+main_Image_1_in_1 = "Image_1";
+main_Image_1_in_3 = "X24,,Main Image";
+main_Image_1_in_4 = 1;
+main_Image_1_in_5 = [4.8025 12.525 4.63136];
+main_Image_1_in_6 = [4.8025 12.525 37.3214];
+main_Image_1_in_7 = NULL;
+main_Image_1_in_8 = 784;
+main_Image_1_in_9 = 0.867985;
+main_Image_1_in_10 = [0 1 0];
+main_Image_1_in_11 = 53.4304;
+main_Image_1_in_12 = 1;
+main_Image_1_in_13 = NULL;
+main_Image_1_in_14 = 1;
+main_Image_1_in_15 = "none";
+main_Image_1_in_16 = NULL;
+main_Image_1_in_17 = 1;
+main_Image_1_in_18 = 1;
+main_Image_1_in_20 = NULL;
+main_Image_1_in_23 = 0.1;
+main_Image_1_in_32 = NULL;
+main_Image_1_in_33 = 0;
+main_Image_1_in_34 = 1;
+main_Image_1_in_35 = NULL;
+main_Image_1_in_38 = {"background", "grid", "ticks", "labels"};
+main_Image_1_in_40 = "area";
+main_Image_1_in_42 = "Main Image";
+main_Image_1_in_43 = NULL;
+main_Image_1_in_44 = NULL;
+main_Image_1_in_45 = NULL;
+main_Image_1_in_46 = NULL;
+main_Image_1_in_47 = NULL;
+main_Image_1_in_48 = NULL;
+main_Image_1_in_49 = NULL;
+main_Image_1_out_1 = NULL;
+main_Image_1_out_2 = NULL;
+main_Transmitter_156_out_1 = NULL;
+main_Receiver_376_out_1 = NULL;
+main_Route_10_out_1 = NULL;
+main_Scalar_26_in_1 = "Scalar_26";
+main_Scalar_26_in_2 = NULL;
+main_Scalar_26_in_3 = 0.5 ;
+main_Scalar_26_in_4 = NULL;
+main_Scalar_26_in_5 = NULL;
+main_Scalar_26_in_6 = NULL;
+main_Scalar_26_in_7 = NULL;
+main_Scalar_26_in_8 = NULL;
+main_Scalar_26_in_9 = NULL;
+main_Scalar_26_in_10 = NULL;
+main_Scalar_26_in_11 = NULL;
+main_Scalar_26_out_1 = 0.5 ;
+main_Integer_5_in_1 = "Integer_5";
+main_Integer_5_in_2 = NULL;
+main_Integer_5_in_3 = 180 ;
+main_Integer_5_in_4 = NULL;
+main_Integer_5_in_5 = NULL;
+main_Integer_5_in_6 = NULL;
+main_Integer_5_in_7 = NULL;
+main_Integer_5_in_8 = NULL;
+main_Integer_5_in_9 = NULL;
+main_Integer_5_in_10 = NULL;
+main_Integer_5_in_11 = NULL;
+main_Integer_5_out_1 = 180 ;
+main_Compute_206_in_1 = "$0-2";
+main_Compute_206_in_3 = NULL;
+main_Compute_206_out_1 = NULL;
+main_Sequencer_1_in_1 = "Sequencer_1";
+main_Sequencer_1_in_2 = NULL;
+main_Sequencer_1_in_3 = NULL;
+main_Sequencer_1_in_4 = 1;
+main_Sequencer_1_in_6 = 1;
+main_Sequencer_1_in_7 = { 1 178 1 1 178 1 };
+main_Sequencer_1_out_1 = NULL;
+
+@startframe = 1;
+@nextframe  = @startframe;
+@endframe   = 178;
+@deltaframe = 1;
+main_Transmitter_278_out_1 = NULL;
+main_Receiver_353_out_1 = NULL;
+main_Compute_208_in_1 = "$0*$1";
+main_Compute_208_out_1 = NULL;
+main_Scalar_27_in_1 = "Scalar_27";
+main_Scalar_27_in_2 = NULL;
+main_Scalar_27_in_3 = 5.0 ;
+main_Scalar_27_in_4 = NULL;
+main_Scalar_27_in_5 = NULL;
+main_Scalar_27_in_6 = NULL;
+main_Scalar_27_in_7 = NULL;
+main_Scalar_27_in_8 = NULL;
+main_Scalar_27_in_9 = NULL;
+main_Scalar_27_in_10 = NULL;
+main_Scalar_27_in_11 = NULL;
+main_Scalar_27_out_1 = 5.0 ;
+main_Compute_209_in_1 = "$0*$1";
+main_Compute_209_out_1 = NULL;
+main_Direction_1_in_3 = NULL;
+main_Direction_1_out_1 = NULL;
+main_Scalar_12_in_1 = "Scalar_12";
+main_Scalar_12_in_2 = NULL;
+main_Scalar_12_in_3 = 4.0 ;
+main_Scalar_12_in_4 = NULL;
+main_Scalar_12_in_5 = NULL;
+main_Scalar_12_in_6 = NULL;
+main_Scalar_12_in_7 = NULL;
+main_Scalar_12_in_8 = NULL;
+main_Scalar_12_in_9 = NULL;
+main_Scalar_12_in_10 = NULL;
+main_Scalar_12_in_11 = NULL;
+main_Scalar_12_out_1 = 4.0 ;
+main_Integer_6_in_1 = "Integer_6";
+main_Integer_6_in_2 = NULL;
+main_Integer_6_in_3 = 600 ;
+main_Integer_6_in_4 = NULL;
+main_Integer_6_in_5 = NULL;
+main_Integer_6_in_6 = NULL;
+main_Integer_6_in_7 = NULL;
+main_Integer_6_in_8 = NULL;
+main_Integer_6_in_9 = NULL;
+main_Integer_6_in_10 = NULL;
+main_Integer_6_in_11 = NULL;
+main_Integer_6_out_1 = 600 ;
+main_Scalar_13_in_1 = "Scalar_13";
+main_Scalar_13_in_2 = NULL;
+main_Scalar_13_in_3 = 1.0 ;
+main_Scalar_13_in_4 = NULL;
+main_Scalar_13_in_5 = NULL;
+main_Scalar_13_in_6 = NULL;
+main_Scalar_13_in_7 = NULL;
+main_Scalar_13_in_8 = NULL;
+main_Scalar_13_in_9 = NULL;
+main_Scalar_13_in_10 = NULL;
+main_Scalar_13_in_11 = NULL;
+main_Scalar_13_out_1 = 1.0 ;
+main_Selector_11_in_1 = "Selector_11";
+main_Selector_11_in_2 = "Perspective" ;
+main_Selector_11_in_3 = 1 ;
+main_Selector_11_in_4 = NULL;
+main_Selector_11_in_5 = NULL;
+main_Selector_11_in_6 = NULL;
+main_Selector_11_in_7 = NULL;
+main_Selector_11_out_1 = 1 ;
+main_Scalar_15_in_1 = "Scalar_15";
+main_Scalar_15_in_2 = NULL;
+main_Scalar_15_in_3 = 60.0 ;
+main_Scalar_15_in_4 = NULL;
+main_Scalar_15_in_5 = NULL;
+main_Scalar_15_in_6 = NULL;
+main_Scalar_15_in_7 = NULL;
+main_Scalar_15_in_8 = NULL;
+main_Scalar_15_in_9 = NULL;
+main_Scalar_15_in_10 = NULL;
+main_Scalar_15_in_11 = NULL;
+main_Scalar_15_out_1 = 60.0 ;
+main_Transmitter_281_out_1 = NULL;
+main_Receiver_599_out_1 = NULL;
+main_AutoCamera_1_in_6 = [0 1 0];
+main_AutoCamera_1_out_1 = NULL;
+main_Render_4_in_3 = NULL;
+main_Render_4_out_1 = NULL;
+main_Display_5_in_2 = NULL;
+main_Display_5_in_3 = "X24,,";
+main_Display_5_in_4 = NULL;
+main_Display_5_in_5 = "Movie2";
+main_Display_5_in_6 = NULL;
+main_Display_5_in_7 = NULL;
+main_Display_5_in_8 = NULL;
+main_Toggle_23_in_1 = "Toggle_23";
+main_Toggle_23_in_2 = 0;
+main_Toggle_23_in_3 = 0;
+main_Toggle_23_in_4 = NULL;
+main_Toggle_23_in_5 = NULL;
+main_Toggle_23_in_6 = NULL;
+main_Toggle_23_out_1 = 0;
+main_Receiver_402_out_1 = NULL;
+main_Route_61_out_1 = NULL;
+main_FileSelector_2_out_1 = "";
+main_Selector_10_in_1 = "Selector_10";
+main_Selector_10_in_2 = "dx" ;
+main_Selector_10_in_3 = "dx" ;
+main_Selector_10_in_4 = NULL;
+main_Selector_10_in_5 = NULL;
+main_Selector_10_in_6 = NULL;
+main_Selector_10_in_7 = NULL;
+main_Selector_10_out_1 = "dx" ;
+main_Inquire_7_in_2 = "string match";
+main_Inquire_7_in_3 = "cursors";
+main_Inquire_7_out_1 = NULL;
+main_Toggle_2_in_1 = "Toggle_2";
+main_Toggle_2_in_2 = 0;
+main_Toggle_2_in_3 = 0;
+main_Toggle_2_in_4 = NULL;
+main_Toggle_2_in_5 = NULL;
+main_Toggle_2_in_6 = NULL;
+main_Toggle_2_out_1 = 0;
+main_ManageControlPanel_2_in_1 = {"Drawing and Axis Settings"};
+main_Toggle_10_in_1 = "Toggle_10";
+main_Toggle_10_in_2 = 0;
+main_Toggle_10_in_3 = 0;
+main_Toggle_10_in_4 = NULL;
+main_Toggle_10_in_5 = NULL;
+main_Toggle_10_in_6 = NULL;
+main_Toggle_10_out_1 = 0;
+main_ManageControlPanel_3_in_1 = {"Saving Dialog"};
+main_Toggle_20_in_1 = "Toggle_20";
+main_Toggle_20_in_2 = 0;
+main_Toggle_20_in_3 = 0;
+main_Toggle_20_in_4 = NULL;
+main_Toggle_20_in_5 = NULL;
+main_Toggle_20_in_6 = NULL;
+main_Toggle_20_out_1 = 0;
+main_ManageControlPanel_5_in_1 = {"Animation Settings"};
+main_Toggle_24_in_1 = "Toggle_24";
+main_Toggle_24_in_2 = 0;
+main_Toggle_24_in_3 = 0;
+main_Toggle_24_in_4 = NULL;
+main_Toggle_24_in_5 = NULL;
+main_Toggle_24_in_6 = NULL;
+main_Toggle_24_out_1 = 0;
+main_ManageControlPanel_6_in_1 = {"Saving Data"};
+main_ManageControlPanel_7_in_1 = {"Animation Settings"};
+main_Toggle_22_in_1 = "Toggle_22";
+main_Toggle_22_in_2 = 0;
+main_Toggle_22_in_3 = 0;
+main_Toggle_22_in_4 = NULL;
+main_Toggle_22_in_5 = NULL;
+main_Toggle_22_in_6 = NULL;
+main_Toggle_22_out_1 = 0;
+main_Transmitter_153_out_1 = NULL;
+main_Receiver_389_out_1 = NULL;
+main_Toggle_12_in_1 = "Toggle_12";
+main_Toggle_12_in_2 = 0;
+main_Toggle_12_in_3 = 0;
+main_Toggle_12_in_4 = NULL;
+main_Toggle_12_in_5 = NULL;
+main_Toggle_12_in_6 = NULL;
+main_Toggle_12_out_1 = 0;
+main_Route_7_out_1 = NULL;
+main_Select_6_in_3 = NULL;
+main_Select_6_out_1 = NULL;
+main_Select_14_in_3 = NULL;
+main_Select_14_out_1 = NULL;
+main_String_5_out_1 = "3D-draw-m";
+main_String_6_out_1 = "miff";
+main_WriteImage_5_in_4 = NULL;
+Executive("product version 4 4 4");
+$sync
+
+sequence main();
+play;

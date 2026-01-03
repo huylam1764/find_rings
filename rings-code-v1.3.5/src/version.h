@@ -1,0 +1,5 @@
+#define PACKAGE 'rings'
+#define VERSION '1.3.4'
+#define PACKAGE_BUGREPORT 'rings@icgm.fr'
+#define FC 'gfortran'
+#define FCFLAGS '-O3'

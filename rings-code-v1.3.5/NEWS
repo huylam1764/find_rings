@@ -1,0 +1,15 @@
+Welcome to R.I.N.G.S. "Rigorous Investigation of Networks Generated Using Simulations"
+
+Detailed installation instruction can be found on our website: http://rings-code.sourceforge.net
+
+You can also read the 'INSTALL' file
+
+For basic help after compilation and installation: 
+
+rings -h
+rings --help
+
+For version information:
+
+rings -v
+rings --version

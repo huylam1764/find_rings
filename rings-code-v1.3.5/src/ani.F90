@@ -1,0 +1,235 @@
+! Copyright 
+
+! The University Montpellier 2, a scientific, cultural and professional 
+! public establishment whose registered office is at 
+! Place Eugène Bataillon - 34095 Montpellier CEDEX 05 - France.
+! N° SIREN 193 410 883, APE Code 803Z
+! represented by its President, Danièle HERIN.
+
+! Authors : Dr. Sébastien Le Roux (sebastien.leroux@ipcms.unistra.fr)
+!           Pr. Philippe Jund (pjund@univ-montp2.fr)
+
+! This software is a computer program whose purpose is to analyse 
+! the results of molecular dynamics simulations. 
+! This code is named R.I.N.G.S “Rigorous Investigation of Networks 
+! Generated using Simulations” and its main feature is the analysis of 
+! the connectivity using ring statistics.
+
+! This software is governed by the CeCILL-B license under French law and 
+! abiding by the rules of distribution of free software. 
+! You can  use, modify and/ or redistribute the software under the terms 
+! of the [CeCILL|CeCILL-B|CeCILL-C] license as circulated by CEA, CNRS 
+! and INRIA at the following URL:
+! "http://www.cecill.info". 
+
+! As a counterpart to the access to the source code and  rights to copy,
+! modify and redistribute granted by the license, users are provided only
+! with a limited warranty  and the software's author, the holder of the
+! economic rights,  and the successive licensors have only limited
+! liability. 
+
+! In this respect, the user's attention is drawn to the risks associated
+! with loading,  using,  modifying and/or developing or reproducing the
+! software by the user in light of its specific status of free software,
+! that may mean  that it is complicated to manipulate,  and  that  also
+! therefore means  that it is reserved for developers  and  experienced
+! professionals having in-depth computer knowledge. Users are therefore
+! encouraged to load and test the software's suitability as regards their
+! requirements in conditions enabling the security of their systems and/or 
+! data to be ensured and,  more generally, to use and operate it in the 
+! same conditions as regards security. 
+
+! The fact that you are presently reading this means that you have had
+! knowledge of the CeCILL-B license and that you accept its terms.
+
+#include "header-mpi.h"
+
+SUBROUTINE READ_ANI(STEP_TO_READ)
+
+!
+! Lecture of atom types and coordinates - Multiple XYZ files
+! Lecture des types d'atomes et des coordonées
+!
+
+USE PARAMETERS
+
+IMPLICIT NONE
+
+INTEGER, INTENT(IN) :: STEP_TO_READ
+LOGICAL :: RFA=.true.
+INTERFACE
+INTEGER FUNCTION FILE_LENGTH(UNITFILE)
+  INTEGER, INTENT(IN) :: UNITFILE
+END FUNCTION
+END INTERFACE
+
+open (unit=15, file=NOM_FILE, action="read", status='old')
+
+i=FILE_LENGTH(15)
+if (mod(i,NA+2) .ne. 0) then
+! Wrong file FORMAT  
+  RFA=.false.
+endif
+
+if (RFA) then
+
+  if (.not. allocated (POS_OF_ATOMS)) then
+  allocate(POS_OF_ATOMS(NA,3), STAT=ERR)
+  if (ERR .ne. 0) then
+    write (6, 001) t_p, "POS_OF_ATOMS"
+    STOP
+  endif
+  endif
+
+  do NOS=1, STEP_TO_READ-1
+    do NOA=1, NA+2
+      read (15, *)
+    enddo
+  enddo
+
+  read (15, *) NUMBER_OF_A
+
+  if (NUMBER_OF_A /= NA) then
+    write (6, 201) t_p, NUMBER_OF_A, STEP_TO_READ
+    STOP
+  endif
+
+  read (15, *)
+
+  do NOA=1, NA
+    read(15, *) TAB_OF_TYPE(NOA), POS_OF_ATOMS(NOA,1), POS_OF_ATOMS(NOA,2), POS_OF_ATOMS(NOA,3)
+  enddo
+
+  close(15)
+
+  call PREP_DATA
+
+  deallocate(POS_OF_ATOMS)
+
+else
+
+  write (6, 003) t_p, NOM_FILE
+  close (15)
+  STOP
+
+endif
+
+001 FORMAT (/," Allocation Problem -> No space left ?! :: node ",i3," Reading ANI(i) allocation of ",a15)
+201 FORMAT ("Err node :: ",i3," => Number of atoms ",I6," has changed for step N°: ",I5,", see input file line 2",/,"Exiting ...")
+003 FORMAT (/,"Error in CPMD file format :: node ",i3,", Please check file:",a50,/,"Exiting ...")
+
+!202 FORMAT (A2,4x,f10.6,2x,f10.6,2x,f10.6)
+
+END SUBROUTINE READ_ANI
+
+SUBROUTINE READ_FULL_ANI
+
+USE PARAMETERS
+
+IMPLICIT NONE
+
+open (unit=16, file=NOM_FILE, action="read", status='old')
+
+#ifdef MPI
+
+if (t_p .ne. 0) then
+  do NOS=1, cd_p(t_p)-1
+    read (16,*)
+    read (16,*)
+    do NOA=1, NA
+      read (16,*)
+    enddo
+  enddo
+endif
+
+#endif
+
+do NOS=1, NS
+
+  read (16, *)
+  read (16, *)
+
+  do NOA=1, NA
+    read(16, *) TAB_OF_TYPE(NOA), FULLPOS(NOA,1,NOS), FULLPOS(NOA,2,NOS), FULLPOS(NOA,3,NOS)
+  enddo
+
+enddo
+
+close (16)
+
+#ifdef MPI
+  call CHARINT(Nom1, t_p)
+  NOM_TMP='data/full.ani-'//Nom1(2:LEN_TRIM(Nom1))
+#else
+  NOM_TMP='data/full.ani'
+#endif
+
+  call PREPOS("ANI-1")
+  if (.not.(FULLANI) .and. .not.(CALC_MSD)) call SYSTEM ('rm -f '//NOM_TMP)
+
+END SUBROUTINE
+
+#ifdef MPI
+
+SUBROUTINE READ_FULL_ANI2
+
+USE PARAMETERS
+
+IMPLICIT NONE
+
+!call CHARINT(Nom1, t_p)
+!NOM_TMP='data/full.ani-'//Nom1(2:LEN_TRIM(Nom1))
+
+if (DATA_FORM .eq. 'MSF') then
+
+  open (unit=16, file=NOM_TMP, action="read", status='old')
+
+  do NOS=1, NS
+
+    read (16, *)
+    read (16, *)
+
+    do NOA=1, NA
+      read(16, *) TAB_OF_TYPE(NOA), FULLPOS(NOA,1,NOS), FULLPOS(NOA,2,NOS), FULLPOS(NOA,3,NOS)
+    enddo
+
+  enddo
+
+  close (16)
+
+else
+
+  open (unit=16, file=NOM_FILE, action="read", status='old')
+
+  do NOS=1, NS
+
+    read (16, *)
+    read (16, *)
+    do NOB=1, cd_p(t_p)-1
+      read (16, *)
+    enddo
+
+    do NOA=1, NA
+      read(16, *) TAB_OF_TYPE(NOA), FULLPOS(NOA,1,NOS), FULLPOS(NOA,2,NOS), FULLPOS(NOA,3,NOS)
+    enddo
+
+    do NOB=cf_p(t_p)+1, nelem_p
+      read(16, *)
+    enddo
+
+  enddo
+
+  close (16)
+
+endif
+
+call CHARINT(Nom1, t_p)
+NOM_TMP='data/msd.ani-'//Nom1(2:LEN_TRIM(Nom1))
+
+call PREPOS("ANI-2")
+
+if (.not.(FULLANI)) call SYSTEM('rm -f '//NOM_TMP)
+
+END SUBROUTINE
+
+#endif
